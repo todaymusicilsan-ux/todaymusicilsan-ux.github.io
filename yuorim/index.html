@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko" class="covered">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07060b">
+<title>YUORIM · 유오림</title>
+<meta name="description" content="미래에서 온 안드로이드, 유오림. YUORIM — ANDROID FROM THE FUTURE. SIGNAL INCOMING.">
+<meta property="og:title" content="YUORIM · 유오림">
+<meta property="og:description" content="ANDROID FROM THE FUTURE · SIGNAL INCOMING">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307060b'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23d4d4d8' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='3.4' fill='%23c2183c'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://todaymusicilsan-ux.github.io/yuorim/">
+<meta property="og:image" content="https://todaymusicilsan-ux.github.io/yuorim/portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#07060b;
+    --purple:#1e1030;
+    --violet:#7c3aed;
+    --silver:#d4d4d8;
+    --dim:#8a8794;
+    --crimson:#c2183c;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+    --serif:"Noto Serif KR","AppleMyungjo","Batang","Apple SD Gothic Neo",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--void);color:var(--silver);overflow:hidden;
+    font-family:"Space Grotesk",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:inherit}
+
+  /* ---------------- underneath: the site ---------------- */
+  #site{
+    position:fixed;inset:0;z-index:1;overflow:hidden;
+    display:grid;grid-template-rows:auto 1fr auto;
+    padding:clamp(15px,2.3vw,32px) clamp(18px,4vw,58px) clamp(14px,2.2vw,28px);
+    background:
+      radial-gradient(70% 55% at 12% 6%,rgba(30,16,48,.85) 0%,rgba(30,16,48,0) 62%),
+      radial-gradient(52% 48% at 92% 88%,rgba(194,24,60,.10) 0%,rgba(194,24,60,0) 70%),
+      radial-gradient(90% 80% at 50% 40%,#0a0810 0%,#07060b 62%,#050409 100%);
+    isolation:isolate;
+  }
+  #site::after{ /* fine vertical grid, barely there */
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(90deg,rgba(212,212,216,.05) 1px,transparent 1px);
+    background-size:calc(100% / 6) 100%;
+    mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 70%,transparent);
+  }
+
+  .portrait{
+    position:absolute;z-index:0;right:0;top:-7%;height:118%;width:min(60vw,860px);
+    pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 14%,rgba(0,0,0,.85) 34%,#000 56%,#000 86%,rgba(0,0,0,.3) 100%),linear-gradient(180deg,rgba(0,0,0,0) 1%,#000 19%,#000 84%,rgba(0,0,0,0) 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.35) 14%,rgba(0,0,0,.85) 34%,#000 56%,#000 86%,rgba(0,0,0,.3) 100%),linear-gradient(180deg,rgba(0,0,0,0) 1%,#000 19%,#000 84%,rgba(0,0,0,0) 100%);
+    mask-composite:intersect;
+  }
+  .portrait img{
+    width:100%;height:100%;object-fit:cover;object-position:50% 30%;
+    filter:grayscale(1) sepia(1) hue-rotate(212deg) saturate(2.4) contrast(1.08) brightness(.62);
+    opacity:.6;transform:scale(1.02);
+    animation:drift 26s ease-in-out infinite alternate;
+  }
+  @keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.4%,1.2%,0)}}
+
+  .veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:
+      linear-gradient(90deg,rgba(7,6,11,.94) 0%,rgba(7,6,11,.72) 34%,rgba(7,6,11,.12) 66%,rgba(7,6,11,.35) 100%),
+      radial-gradient(70% 60% at 50% 110%,rgba(5,4,9,.9),transparent 70%);
+  }
+  .noise{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.9'/></svg>");
+    background-size:160px 160px;
+  }
+  .frame{position:absolute;inset:clamp(9px,1.3vw,18px);z-index:3;pointer-events:none;
+    border:1px solid rgba(212,212,216,.075)}
+  .frame::before,.frame::after{content:"";position:absolute;width:18px;height:18px;
+    border:1px solid rgba(212,212,216,.34)}
+  .frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+  .top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .mark{display:flex;align-items:baseline;gap:8px;text-decoration:none;
+    font-size:clamp(11px,1.15vw,13px);letter-spacing:.36em;font-weight:500;color:var(--silver)}
+  .mark em{font-style:normal;font-size:8px;letter-spacing:.1em;color:var(--dim);transform:translateY(-6px)}
+  .mark .tick{width:5px;height:5px;border-radius:50%;background:var(--crimson);
+    box-shadow:0 0 10px rgba(194,24,60,.9);animation:pulse 2.6s ease-in-out infinite}
+  .nav{display:flex;gap:clamp(16px,2.8vw,46px);align-items:center}
+  .nav a{position:relative;text-decoration:none;font-size:clamp(9.5px,1.05vw,11.5px);
+    letter-spacing:.3em;color:var(--dim);padding:8px 0;transition:color .35s ease}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;
+    background:linear-gradient(90deg,var(--crimson),rgba(194,24,60,0));transition:right .4s ease}
+  .nav a:hover{color:#f2f1f5}
+  .nav a:hover::after{right:0}
+  .nav a span{font-size:7.5px;letter-spacing:.12em;color:#5c5768;margin-left:6px;vertical-align:super}
+
+  .hero{position:relative;z-index:4;display:flex;flex-direction:column;justify-content:center;
+    gap:clamp(7px,1.3vw,16px);padding-bottom:clamp(8px,4vh,54px);max-width:1180px}
+  .kicker{display:flex;align-items:center;flex-wrap:wrap;row-gap:8px;gap:11px;font-size:clamp(8.5px,.98vw,11px);
+    letter-spacing:.34em;color:var(--dim);text-transform:uppercase}
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--crimson);
+    box-shadow:0 0 12px rgba(194,24,60,.95);animation:pulse 2.2s ease-in-out infinite}
+  .kicker .sep{color:#46424f}
+  .kicker b{font-weight:400;color:#b9b4c4}
+
+  h1{
+    position:relative;margin:0;font-weight:500;
+    font-size:clamp(54px,15vw,194px);line-height:.84;letter-spacing:.012em;
+    background:linear-gradient(178deg,#ffffff 0%,#eaeaef 24%,#a6a6b2 50%,#5f5f6c 66%,#d6d6da 96%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 14px 64px rgba(124,58,237,.22));
+  }
+  .ko{font-family:var(--serif);font-weight:300;font-size:clamp(19px,3vw,38px);
+    letter-spacing:.44em;color:#cec9d8;opacity:.9;margin-left:.1em}
+  .dek{font-family:var(--serif);font-weight:300;text-wrap:balance;margin:clamp(6px,1.6vw,18px) 0 0;
+    font-size:clamp(12.5px,1.45vw,16.5px);line-height:1.95;color:#9d98a8;max-width:33ch}
+  .statusline{margin-top:clamp(10px,2.4vw,26px);font-family:var(--mono);font-size:clamp(9.5px,1.05vw,11.5px);
+    letter-spacing:.2em;color:#6b667a;display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:6px}
+  .statusline b{font-weight:400;color:var(--crimson)}
+  .statusline i{font-style:normal;color:#4b4756}
+  .caret{display:inline-block;width:7px;height:12px;background:var(--crimson);opacity:.9;
+    animation:blink 1.15s steps(2,start) infinite;transform:translateY(1px)}
+
+  .bottom{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    font-family:var(--mono);font-size:clamp(8.5px,.95vw,10.5px);letter-spacing:.22em;color:#5d5968}
+  .bottom .mid{opacity:.75}
+  #resetBtn{
+    font-family:var(--mono);font-size:inherit;letter-spacing:.22em;color:#8f8a9b;
+    background:none;border:1px solid rgba(212,212,216,.16);border-radius:999px;
+    padding:9px 15px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s ease .5s,color .3s,border-color .3s;
+  }
+  body.live #resetBtn{opacity:1;pointer-events:auto}
+  #resetBtn:hover{color:#f0eef4;border-color:rgba(194,24,60,.6)}
+
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+  /* ---------------- the soil cover ---------------- */
+  #cover{
+    position:fixed;inset:0;z-index:50;
+    touch-action:none;cursor:none;
+    transition:opacity .6s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #cover.revealed{opacity:0;pointer-events:none}
+  #cover canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+  #soil{will-change:transform}
+  #dust{pointer-events:none}
+
+  .cover-ui{position:absolute;inset:0;pointer-events:none;z-index:2;
+    display:flex;align-items:flex-start;justify-content:space-between;
+    padding:clamp(15px,2.3vw,32px) clamp(18px,4vw,58px) clamp(14px,2.2vw,28px);
+    font-family:var(--mono);font-size:clamp(8.5px,.95vw,10.5px);letter-spacing:.24em;color:#b9a58c}
+  .cover-ui .tag{display:flex;align-items:center;gap:9px;opacity:.8;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+  .cover-ui .tag .led{width:5px;height:5px;border-radius:50%;background:#c9a06a;box-shadow:0 0 10px #a97b4a;animation:pulse 2.4s ease-in-out infinite}
+
+  #hint{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    text-align:center;pointer-events:none;color:#cbb79c;
+    transition:opacity .7s ease,transform .9s ease;opacity:1;
+  }
+  #hint.hide{opacity:0;transform:translate(-50%,-46%)}
+  #hint .big{font-family:"Space Grotesk",sans-serif;font-size:clamp(13px,1.6vw,17px);letter-spacing:.52em;
+    text-transform:uppercase;text-indent:.52em;color:#e2cfb4;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+  #hint .ko{font-family:var(--serif);font-size:clamp(11px,1.25vw,13.5px);letter-spacing:.24em;color:#b09b80;
+    margin-top:14px}
+  #hint .ring{width:58px;height:58px;margin:0 auto 22px;border:1px solid rgba(226,207,180,.45);
+    border-radius:50%;position:relative}
+  #hint .ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+    border:1px solid rgba(226,207,180,.2);animation:ripple 3.2s ease-out infinite}
+  @keyframes ripple{0%{transform:scale(.7);opacity:0}35%{opacity:.7}100%{transform:scale(1.9);opacity:0}}
+
+  #clearBtn{
+    position:absolute;right:clamp(16px,4vw,58px);bottom:clamp(15px,2.2vw,28px);
+    pointer-events:auto;cursor:pointer;
+    font-family:var(--mono);font-size:clamp(9px,.98vw,10.5px);letter-spacing:.26em;
+    color:#e6d6bf;background:rgba(20,14,10,.42);border:1px solid rgba(226,207,180,.38);
+    border-radius:999px;padding:11px 18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    transition:background .3s,color .3s,border-color .3s,box-shadow .3s;
+  }
+  #clearBtn:hover{background:rgba(60,40,26,.6);color:#fff6e8;border-color:rgba(226,207,180,.75);
+    box-shadow:0 0 26px rgba(169,123,74,.28)}
+  #status{
+    position:absolute;left:clamp(18px,4vw,58px);bottom:clamp(17px,2.4vw,30px);
+    pointer-events:none;opacity:.85;display:flex;align-items:center;gap:10px;
+    text-shadow:0 1px 6px rgba(0,0,0,.8);
+  }
+  #status .bar{width:clamp(48px,7vw,86px);height:1px;background:rgba(226,207,180,.22);position:relative;overflow:hidden}
+  #status .bar i{position:absolute;inset:0;background:#d9b98f;transform-origin:left center;transform:scaleX(0);transition:transform .3s linear}
+
+  .reticle{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:60;
+    pointer-events:none;opacity:0;transition:opacity .3s}
+  .reticle.on{opacity:1}
+  .reticle::before{content:"";position:absolute;inset:0;border:1px solid rgba(240,226,206,.42);border-radius:50%}
+  .reticle::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;
+    background:rgba(255,240,220,.85);border-radius:50%}
+
+  noscript .fallback{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b0806;color:#cbb79c;
+    font-family:var(--mono);letter-spacing:.2em;font-size:12px;text-align:center;padding:24px;line-height:2}
+
+  @media (max-width:640px){
+    .portrait{right:-24%;top:4%;height:74%;width:132vw;opacity:.8}
+    .veil{background:linear-gradient(180deg,rgba(7,6,11,.5) 0%,rgba(7,6,11,.28) 26%,rgba(7,6,11,.9) 60%,#07060b 100%)}
+    .hero{justify-content:flex-end;padding-bottom:clamp(16px,6vh,56px)}
+    #site::after{display:none}
+    .dek{max-width:none;font-size:13px;line-height:1.85}
+    .bottom .mid{display:none}
+    .nav{gap:16px}
+    .nav a span{display:none}
+    .kicker{font-size:9px;letter-spacing:.24em;gap:8px}
+    .kicker .sep{display:none}
+    .kicker b{flex-basis:100%;padding-left:13px}
+    #hint .big{letter-spacing:.34em;text-indent:.34em;font-size:12px}
+    .statusline{gap:12px}
+    #hint .ko{white-space:nowrap;font-size:11px;letter-spacing:.1em;margin-top:12px}
+    .cover-ui .tag:last-child{display:none}
+  }
+  @media (max-width:420px){
+    .statusline i{display:none}
+    .statusline{gap:16px;font-size:9.5px;letter-spacing:.16em}
+  }
+  @media (max-height:520px){
+    .dek{display:none}
+    .ko{font-size:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.2s !important}
+    .portrait img{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="site">
+  <div class="portrait" aria-hidden="true">
+    <picture>
+      <source media="(max-width:640px)" srcset="portrait_sm.jpg">
+      <img src="portrait.jpg" alt="" width="1100" height="1100" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="frame" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="mark" href="./" aria-label="YUORIM 홈"><span class="tick" aria-hidden="true"></span>YUORIM<em>®</em></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#" data-soon>AUDIO<span>SOON</span></a>
+      <a href="#" data-soon>VISUAL<span>SOON</span></a>
+      <a href="#" data-soon>LOG<span>SOON</span></a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="kicker"><span class="dot" aria-hidden="true"></span><span class="k1">ANDROID FROM THE FUTURE</span><span class="sep">·</span><b>SIGNAL INCOMING</b></p>
+    <h1 data-text="YUORIM">YUORIM</h1>
+    <div class="ko">유오림</div>
+    <p class="dek">미래에서 온 안드로이드.<br>아직 도착하지 않은 것들을 노래한다.</p>
+    <p class="statusline"><span>SIGNAL_001</span><i>/</i><b>SEARCHING</b><i>/</i><span>ORIGIN&nbsp;UNKNOWN</span><span class="caret" aria-hidden="true"></span></p>
+  </section>
+
+  <footer class="bottom">
+    <div class="left">SEOUL &nbsp;·&nbsp; 2026</div>
+    <div class="mid">PROTOTYPE 0.1 &nbsp;/&nbsp; CONTENT PENDING</div>
+    <button id="resetBtn" type="button">RESET SOIL</button>
+  </footer>
+</div>
+
+<div id="cover">
+  <canvas id="soil" aria-hidden="true"></canvas>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="cover-ui" aria-hidden="true">
+    <div class="tag"><span class="led"></span>YUORIM&nbsp;/&nbsp;SIGNAL BURIED</div>
+    <div class="tag">SOIL&nbsp;LAYER&nbsp;01</div>
+  </div>
+  <div id="status"><span>SOIL</span><span class="bar"><i></i></span><span id="pct">100%</span></div>
+  <div id="hint">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="big">Move to reveal</div>
+    <div class="ko">화면을 움직여 흙을 걷어내세요</div>
+  </div>
+  <button id="clearBtn" type="button" aria-label="흙을 한 번에 걷어내기">CLEAR SOIL</button>
+</div>
+
+<noscript>
+  <style>#cover{display:none}</style>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+  var TAU = Math.PI * 2;
+  var rnd = Math.random;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var cover = document.getElementById('cover');
+  var soil = document.getElementById('soil');
+  var dustC = document.getElementById('dust');
+  var hintEl = document.getElementById('hint');
+  var statusEl = document.getElementById('status');
+  var pctEl = document.getElementById('pct');
+  var barEl = statusEl ? statusEl.querySelector('.bar i') : null;
+  var clearBtn = document.getElementById('clearBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var reticle = document.querySelector('.reticle');
+
+  var sctx = soil.getContext('2d');
+  var dctx = dustC.getContext('2d');
+
+  var W = 0, H = 0, DPR = 1, brush = 80;
+  var sprite = null, spriteD = 0;
+  var tex = null;
+  var CELL = 30, GW = 0, GH = 0, grid = null, clearedCells = 0, totalCells = 1;
+  var revealed = false, dissolving = false, started = false;
+  var lastPt = null, lastCheck = 0, travel = 0;
+  var particles = [], rafId = 0;
+
+  /* ---------- reticle element (created here so markup stays clean) ---------- */
+  var ret = document.createElement('div');
+  ret.className = 'reticle';
+  document.body.appendChild(ret);
+
+  /* ---------- helpers ---------- */
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+
+  function setCoverage(removed){
+    var left = Math.max(0, Math.round((1-removed)*100));
+    if (pctEl) pctEl.textContent = left + '%';
+    if (barEl) barEl.style.transform = 'scaleX(' + clamp(removed,0,1).toFixed(3) + ')';
+  }
+
+  /* ---------- texture ---------- */
+  var photo = new Image();
+  var photoReady = false;
+  function maybeRepaint(){
+    if (revealed) return;
+    tex = buildTexture();
+    if (clearedCells / totalCells < 0.02) paintSoil();
+  }
+  photo.onload = function(){ photoReady = true; maybeRepaint(); };
+  photo.src = 'soil.webp';
+
+  var noiseTileCache = null;
+  function getNoiseTile(){
+    if (noiseTileCache) return noiseTileCache;
+    var t = document.createElement('canvas');
+    t.width = t.height = 180;
+    var tc = t.getContext('2d');
+    var id = tc.createImageData(180, 180), d = id.data;
+    for (var i = 0; i < d.length; i += 4){
+      var v = (rnd() * 255) | 0;
+      d[i] = d[i+1] = d[i+2] = v;
+      d[i+3] = 255;
+    }
+    tc.putImageData(id, 0, 0);
+    noiseTileCache = t;
+    return t;
+  }
+
+  /* --- value noise + shaded relief tiles (procedural earth) --- */
+  function smooth(t){ return t * t * (3 - 2 * t); }
+
+  function noiseField(size, cells){
+    var f = new Float32Array(size * size);
+    var periods = [cells, cells * 2, cells * 4];
+    var amps = [0.52, 0.30, 0.18];
+    var grids = [];
+    for (var o = 0; o < periods.length; o++){
+      var gg = new Float32Array(periods[o] * periods[o]);
+      for (var q = 0; q < gg.length; q++) gg[q] = rnd();
+      grids.push(gg);
+    }
+    for (var y = 0; y < size; y++){
+      for (var x = 0; x < size; x++){
+        var v = 0;
+        for (var o2 = 0; o2 < periods.length; o2++){
+          var p = periods[o2], grid = grids[o2];
+          var fx = (x / size) * p, fy = (y / size) * p;
+          var x0 = Math.floor(fx), y0 = Math.floor(fy);
+          var tx = smooth(fx - x0), ty = smooth(fy - y0);
+          var x1 = (x0 + 1) % p, y1 = (y0 + 1) % p;
+          x0 = ((x0 % p) + p) % p; y0 = ((y0 % p) + p) % p;
+          var a = grid[y0 * p + x0], b = grid[y0 * p + x1];
+          var c2 = grid[y1 * p + x0], d2 = grid[y1 * p + x1];
+          var top = a + (b - a) * tx, bot = c2 + (d2 - c2) * tx;
+          v += amps[o2] * (top + (bot - top) * ty);
+        }
+        f[y * size + x] = v;
+      }
+    }
+    return f;
+  }
+
+  // grayscale height field shaded from the top-left, tileable
+  function reliefTile(size, cells, strength){
+    var f = noiseField(size, cells);
+    var c = document.createElement('canvas');
+    c.width = c.height = size;
+    var cx = c.getContext('2d');
+    var img = cx.createImageData(size, size), d = img.data;
+    for (var y = 0; y < size; y++){
+      for (var x = 0; x < size; x++){
+        var xm = (x - 1 + size) % size, xp = (x + 1) % size;
+        var ym = (y - 1 + size) % size, yp = (y + 1) % size;
+        var h = f[y * size + x];
+        var dlope = f[ym * size + xm] - f[yp * size + xp];
+        var s = 0.48 + dlope * strength + (h - 0.5) * 0.22;
+        var v = s < 0 ? 0 : (s > 1 ? 1 : s);
+        var i = (y * size + x) * 4, val = (v * 255) | 0;
+        d[i] = d[i + 1] = d[i + 2] = val; d[i + 3] = 255;
+      }
+    }
+    cx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  function fillPattern(ctx, tile, px, alpha, mode){
+    var p = ctx.createPattern(tile, 'repeat');
+    if (!p) return;
+    var k = px / tile.width;
+    ctx.save();
+    ctx.globalCompositeOperation = mode || 'overlay';
+    ctx.globalAlpha = alpha;
+    ctx.scale(k, k);
+    ctx.fillStyle = p;
+    ctx.fillRect(0, 0, W / k + 4, H / k + 4);
+    ctx.restore();
+  }
+
+  function photoTexture(){
+    var scale = Math.min(DPR, 1.7);
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(W * scale));
+    c.height = Math.max(1, Math.round(H * scale));
+    var x = c.getContext('2d');
+    x.setTransform(scale, 0, 0, scale, 0, 0);
+    var area = W * H;
+
+    // cover-fit, with a small random framing shift so it never looks stamped
+    x.imageSmoothingEnabled = true;
+    if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+    function cover(img, factor, alpha, mode, rot){
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      if (!iw) return;
+      var s = Math.max(W / iw, H / ih) * factor;
+      var dw = iw * s, dh = ih * s;
+      var dx = (W - dw) / 2 + (rnd() - 0.5) * Math.max(0, dw - W) * 0.4;
+      var dy = (H - dh) / 2 + (rnd() - 0.5) * Math.max(0, dh - H) * 0.4;
+      x.save();
+      if (mode) x.globalCompositeOperation = mode;
+      x.globalAlpha = alpha;
+      if (rot){
+        x.translate(W / 2, H / 2);
+        x.rotate(Math.PI);
+        x.translate(-W / 2, -H / 2);
+      }
+      x.drawImage(img, dx, dy, dw, dh);
+      x.restore();
+    }
+    cover(photo, 1.02, 1, null, false);
+
+    // raking light from the upper left, shadow falling to the lower right
+    var lg = x.createLinearGradient(0, 0, W * 0.85, H * 1.1);
+    lg.addColorStop(0, 'rgba(255,226,188,0.13)');
+    lg.addColorStop(0.42, 'rgba(255,226,188,0.03)');
+    lg.addColorStop(0.75, 'rgba(0,0,0,0.10)');
+    lg.addColorStop(1, 'rgba(0,0,0,0.24)');
+    x.fillStyle = lg;
+    x.fillRect(0, 0, W, H);
+
+    // loose surface grit caught by the light
+    var grains = Math.round(area / 300);
+    for (var n = 0; n < grains; n++){
+      var a = 0.03 + rnd() * 0.15;
+      x.fillStyle = rnd() > 0.68
+        ? 'rgba(232,208,172,' + a.toFixed(3) + ')'
+        : 'rgba(9,6,4,' + (a * 1.25).toFixed(3) + ')';
+      x.fillRect(rnd() * W, rnd() * H, rnd() > 0.9 ? 1.6 : 1, 1);
+    }
+
+    fillPattern(x, getNoiseTile(), 180, 0.10, 'overlay');
+
+    var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.20, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.66);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.62, 'rgba(0,0,0,0.14)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.56)');
+    x.fillStyle = vg;
+    x.fillRect(0, 0, W, H);
+    return c;
+  }
+
+  function buildTexture(){
+    if (photoReady) return photoTexture();
+    var scale = Math.min(DPR, 1.7);
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(W * scale));
+    c.height = Math.max(1, Math.round(H * scale));
+    var x = c.getContext('2d');
+    x.setTransform(scale, 0, 0, scale, 0, 0);
+    var area = W * H;
+
+    // 1) base earth, lit from the upper left
+    var g = x.createLinearGradient(0, 0, W * 0.85, H * 1.05);
+    g.addColorStop(0, '#3a2c21');
+    g.addColorStop(0.34, '#261c15');
+    g.addColorStop(0.70, '#171009');
+    g.addColorStop(1, '#0b0806');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+
+    // 2) broad damp and dry patches
+    var blot = Math.round(area / 20000);
+    for (var i = 0; i < blot; i++){
+      var cx = rnd() * W, cy = rnd() * H, r = 50 + rnd() * 210;
+      var gg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
+      var warm = rnd() > 0.42;
+      gg.addColorStop(0, warm ? 'rgba(126,100,72,0.11)' : 'rgba(0,0,0,0.20)');
+      gg.addColorStop(0.6, warm ? 'rgba(96,74,52,0.05)' : 'rgba(0,0,0,0.08)');
+      gg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = gg;
+      x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill();
+    }
+
+    // 3) granular relief, three scales
+    fillPattern(x, reliefTile(256, 5, 5.0), 320, 0.40, 'overlay');
+    fillPattern(x, reliefTile(256, 12, 4.2), 128, 0.52, 'overlay');
+    fillPattern(x, reliefTile(256, 34, 2.6), 46, 0.52, 'overlay');
+    fillPattern(x, reliefTile(256, 96, 1.6), 18, 0.34, 'overlay');
+
+    // 4) clods: irregular aggregates with a cast shadow and a lit shoulder
+    var clodCols = ['#2e2218', '#3a2b1e', '#241a12', '#453322', '#1c140f', '#54402a', '#61492f'];
+    var clods = Math.round(area / 1500);
+    for (var j = 0; j < clods; j++){
+      var qx = rnd() * W, qy = rnd() * H;
+      var rr = 2.2 + rnd() * 8.5;
+      var lobes = 2 + (rnd() * 3 | 0);
+      var rot = rnd() * TAU;
+      // cast shadow under the aggregate
+      x.globalAlpha = 0.14 + rnd() * 0.16;
+      x.fillStyle = '#000';
+      x.beginPath();
+      for (var L = 0; L < lobes; L++){
+        var ang = rot + (L / lobes) * TAU + rnd() * 0.6;
+        var dist = rr * 0.45;
+        x.ellipse(qx + Math.cos(ang) * dist + rr * 0.28, qy + Math.sin(ang) * dist + rr * 0.34,
+                  rr * (0.6 + rnd() * 0.45), rr * (0.42 + rnd() * 0.35), ang, 0, TAU);
+      }
+      x.fill();
+      // the aggregate itself
+      x.globalAlpha = 0.20 + rnd() * 0.30;
+      x.fillStyle = clodCols[(rnd() * clodCols.length) | 0];
+      x.beginPath();
+      for (var L2 = 0; L2 < lobes; L2++){
+        var ang2 = rot + (L2 / lobes) * TAU + rnd() * 0.6;
+        var dist2 = rr * 0.45;
+        x.ellipse(qx + Math.cos(ang2) * dist2, qy + Math.sin(ang2) * dist2,
+                  rr * (0.6 + rnd() * 0.45), rr * (0.42 + rnd() * 0.35), ang2, 0, TAU);
+      }
+      x.fill();
+      // lit shoulder on the upper left
+      if (rnd() > 0.45){
+        x.globalAlpha = 0.07 + rnd() * 0.10;
+        x.fillStyle = '#d3b184';
+        x.beginPath();
+        x.ellipse(qx - rr * 0.34, qy - rr * 0.40, rr * 0.7, rr * 0.4, rot, 0, TAU);
+        x.fill();
+      }
+    }
+    x.globalAlpha = 1;
+
+    // 4b) dry root hairs and organic flecks
+    var fibers = Math.round(area / 4200);
+    for (var fb = 0; fb < fibers; fb++){
+      var fx0 = rnd() * W, fy0 = rnd() * H;
+      var fl = 3 + rnd() * 11, fa = rnd() * TAU;
+      x.globalAlpha = 0.06 + rnd() * 0.13;
+      x.strokeStyle = rnd() > 0.5 ? '#c8a878' : '#6b563c';
+      x.lineWidth = 0.6 + rnd() * 0.5;
+      x.beginPath();
+      x.moveTo(fx0, fy0);
+      x.quadraticCurveTo(fx0 + Math.cos(fa) * fl * 0.6 + (rnd() - 0.5) * 4,
+                         fy0 + Math.sin(fa) * fl * 0.6 + (rnd() - 0.5) * 4,
+                         fx0 + Math.cos(fa) * fl, fy0 + Math.sin(fa) * fl);
+      x.stroke();
+    }
+    x.globalAlpha = 1;
+
+    // 5) fine grit
+    var grains = Math.round(area / 130);
+    for (var n = 0; n < grains; n++){
+      var a = 0.05 + rnd() * 0.32;
+      x.fillStyle = rnd() > 0.66
+        ? 'rgba(214,184,142,' + a.toFixed(3) + ')'
+        : (rnd() > 0.45 ? 'rgba(150,122,92,' + a.toFixed(3) + ')' : 'rgba(12,8,5,' + (a * 1.5).toFixed(3) + ')');
+      var sz = rnd() > 0.9 ? 1.7 : 1;
+      x.fillRect(rnd() * W, rnd() * H, sz, sz);
+    }
+
+    // 6) a few small stones, matte and half sunk
+    var stones = Math.round(area / 46000);
+    for (var m = 0; m < stones; m++){
+      var px = rnd() * W, py = rnd() * H, pr = 2.5 + rnd() * 6;
+      x.save();
+      x.translate(px, py);
+      x.rotate(rnd() * TAU);
+      x.globalAlpha = 0.55 + rnd() * 0.25;
+      x.fillStyle = 'rgba(0,0,0,0.5)';
+      x.beginPath(); x.ellipse(pr * 0.22, pr * 0.30, pr * 0.98, pr * 0.76, 0, 0, TAU); x.fill();
+      var pg = x.createRadialGradient(-pr * 0.4, -pr * 0.45, pr * 0.05, 0, 0, pr);
+      pg.addColorStop(0, 'rgba(150,134,114,0.85)');
+      pg.addColorStop(0.5, 'rgba(92,80,68,0.9)');
+      pg.addColorStop(1, 'rgba(38,31,26,0.95)');
+      x.fillStyle = pg;
+      x.beginPath(); x.ellipse(0, 0, pr, pr * 0.74, 0, 0, TAU); x.fill();
+      x.restore();
+    }
+    x.globalAlpha = 1;
+
+    // 7) micro-noise
+    fillPattern(x, getNoiseTile(), 180, 0.12, 'overlay');
+
+    // 8) settle the edges into shadow
+    var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.20, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.64);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(0.66, 'rgba(0,0,0,0.16)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.52)');
+    x.fillStyle = vg;
+    x.fillRect(0, 0, W, H);
+
+    return c;
+  }
+
+  function paintSoil(){
+    sctx.save();
+    sctx.globalCompositeOperation = 'source-over';
+    sctx.clearRect(0, 0, W, H);
+    if (tex) sctx.drawImage(tex, 0, 0, W, H);
+    // device-pixel grit so the surface stays sharp on retina screens
+    sctx.setTransform(1, 0, 0, 1, 0, 0);
+    sctx.globalCompositeOperation = 'overlay';
+    sctx.globalAlpha = 0.085;
+    sctx.fillStyle = sctx.createPattern(getNoiseTile(), 'repeat');
+    sctx.fillRect(0, 0, soil.width, soil.height);
+    sctx.restore();
+  }
+
+  /* ---------- coverage grid ---------- */
+  function resetGrid(){
+    CELL = clamp(Math.round(Math.min(W, H) / 26), 20, 42);
+    GW = Math.ceil(W / CELL);
+    GH = Math.ceil(H / CELL);
+    grid = new Uint8Array(GW * GH);
+    clearedCells = 0;
+    totalCells = GW * GH || 1;
+    setCoverage(0);
+  }
+
+  function markCells(cx, cy){
+    var r = brush * 0.94, r2 = r * r;
+    var i0 = Math.max(0, ((cx - r) / CELL) | 0), i1 = Math.min(GW - 1, ((cx + r) / CELL) | 0);
+    var j0 = Math.max(0, ((cy - r) / CELL) | 0), j1 = Math.min(GH - 1, ((cy + r) / CELL) | 0);
+    for (var j = j0; j <= j1; j++){
+      var yy = j * CELL + CELL * 0.5, dy = yy - cy;
+      for (var i = i0; i <= i1; i++){
+        var xx = i * CELL + CELL * 0.5, dx = xx - cx;
+        if (dx * dx + dy * dy <= r2){
+          var k = j * GW + i;
+          if (!grid[k]){ grid[k] = 1; clearedCells++; }
+        }
+      }
+    }
+  }
+
+  /* ---------- erasing ---------- */
+  function buildBrush(){
+    var d = Math.ceil(brush * 2);
+    var s2 = Math.min(DPR, 2);
+    var c = document.createElement('canvas');
+    c.width = c.height = Math.round(d * s2);
+    var b = c.getContext('2d');
+    b.setTransform(s2, 0, 0, s2, 0, 0);
+    var g = b.createRadialGradient(brush, brush, brush * 0.09, brush, brush, brush);
+    g.addColorStop(0, 'rgba(0,0,0,1)');
+    g.addColorStop(0.52, 'rgba(0,0,0,1)');
+    g.addColorStop(0.80, 'rgba(0,0,0,0.66)');
+    g.addColorStop(0.94, 'rgba(0,0,0,0.22)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    b.fillStyle = g;
+    b.fillRect(0, 0, d, d);
+    sprite = c;
+    spriteD = d;
+  }
+
+  function stamp(x, y){
+    if (!sprite) buildBrush();
+    sctx.save();
+    sctx.globalCompositeOperation = 'destination-out';
+    sctx.drawImage(sprite, x - spriteD / 2, y - spriteD / 2, spriteD, spriteD);
+    // uneven nibbles on the rim so the edge is never a clean circle
+    for (var i = 0; i < 3; i++){
+      var ang = rnd() * TAU, rr = brush * (0.56 + rnd() * 0.32);
+      var nr = brush * (0.34 + rnd() * 0.5);
+      sctx.drawImage(sprite, x + Math.cos(ang) * rr - nr / 2, y + Math.sin(ang) * rr - nr / 2, nr, nr);
+    }
+    sctx.restore();
+    markCells(x, y);
+  }
+
+  function segment(a, b){
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var step = Math.max(4, brush * 0.17);
+    var n = Math.max(1, Math.ceil(dist / step));
+    for (var i = 1; i <= n; i++){
+      var t = i / n;
+      stamp(a.x + dx * t, a.y + dy * t);
+      if (i % 2 === 0) spawnDust(a.x + dx * t, a.y + dy * t, dx, dy, 1);
+    }
+  }
+
+  /* ---------- dust ---------- */
+  function spawnDust(x, y, dx, dy, n){
+    if (reduce) return;
+    for (var i = 0; i < n; i++){
+      var ang = rnd() * TAU, sp = 0.3 + rnd() * 2.2;
+      var tone = rnd();
+      particles.push({
+        x: x + (rnd() - 0.5) * brush * 1.3,
+        y: y + (rnd() - 0.5) * brush * 1.3,
+        vx: dx * 0.018 + Math.cos(ang) * sp,
+        vy: dy * 0.018 + Math.sin(ang) * sp - 0.45,
+        r: 0.5 + rnd() * 2.3,
+        g: 0.018 + rnd() * 0.05,
+        life: 26 + rnd() * 58,
+        max: 84,
+        col: tone > 0.66 ? '176,150,116' : (tone > 0.30 ? '120,94,68' : '52,40,30')
+      });
+    }
+    if (particles.length > 340) particles.splice(0, particles.length - 340);
+    kick();
+  }
+
+  function kick(){ if (!rafId) rafId = requestAnimationFrame(frame); }
+
+  function frame(){
+    rafId = 0;
+    dctx.clearRect(0, 0, W, H);
+    for (var i = particles.length - 1; i >= 0; i--){
+      var p = particles[i];
+      p.vy += p.g;
+      p.x += p.vx; p.y += p.vy;
+      p.vx *= 0.988; p.vy *= 0.988;
+      p.life--;
+      if (p.life <= 0 || p.y > H + 40){ particles.splice(i, 1); continue; }
+      var a = Math.min(1, (p.life / p.max) * 1.7) * 0.68;
+      dctx.fillStyle = 'rgba(' + p.col + ',' + a.toFixed(3) + ')';
+      dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, TAU); dctx.fill();
+    }
+    if (particles.length) rafId = requestAnimationFrame(frame);
+  }
+
+  /* ---------- reveal ---------- */
+  function checkCoverage(now){
+    if (now - lastCheck < 150) return;
+    lastCheck = now;
+    var p = clearedCells / totalCells;
+    setCoverage(p);
+    if (p >= 0.68 && !dissolving && !revealed) dissolve();
+  }
+
+  function dissolve(){
+    if (dissolving || revealed || !tex) return;
+    dissolving = true;
+    var ox = lastPt ? lastPt.x : W / 2;
+    var oy = lastPt ? lastPt.y : H / 2;
+    var R0 = brush * 0.9;
+    var R1 = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 90;
+    var dur = reduce ? 260 : 880;
+    var t0 = performance.now();
+    if (!reduce) spawnDust(ox, oy, 0, 0, 26);
+
+    function step(now){
+      var t = clamp((now - t0) / dur, 0, 1);
+      var e = 1 - Math.pow(1 - t, 2.1);
+      var r = R0 + (R1 - R0) * e;
+      sctx.save();
+      sctx.globalCompositeOperation = 'destination-out';
+      var g = sctx.createRadialGradient(ox, oy, r * 0.42, ox, oy, r);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(0.82, 'rgba(0,0,0,1)');
+      g.addColorStop(1, 'rgba(0,0,0,0.35)');
+      sctx.fillStyle = g;
+      sctx.beginPath(); sctx.arc(ox, oy, r, 0, TAU); sctx.fill();
+      sctx.restore();
+      setCoverage(Math.max(clearedCells / totalCells, e));
+      if (t < 1) requestAnimationFrame(step);
+      else finishReveal();
+    }
+    requestAnimationFrame(step);
+  }
+
+  function finishReveal(){
+    revealed = true;
+    dissolving = false;
+    clearTimeout(finishReveal._t);
+    cover.classList.add('revealed');
+    cover.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('covered');
+    document.body.classList.add('live');
+    if (barEl) barEl.style.transform = 'scaleX(1)';
+    if (pctEl) pctEl.textContent = '0%';
+    finishReveal._t = setTimeout(function(){
+      particles.length = 0;
+      if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+      dctx.clearRect(0, 0, W, H);
+      sctx.clearRect(0, 0, W, H);
+    }, 1400);
+  }
+
+  function bury(){
+    clearTimeout(finishReveal._t);
+    revealed = false;
+    dissolving = false;
+    started = false;
+    lastPt = null;
+    travel = 0;
+    particles.length = 0;
+    if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
+    dctx.clearRect(0, 0, W, H);
+    tex = buildTexture();
+    paintSoil();
+    resetGrid();
+    cover.classList.remove('revealed');
+    cover.removeAttribute('aria-hidden');
+    document.documentElement.classList.add('covered');
+    document.body.classList.remove('live');
+    if (hintEl) hintEl.classList.remove('hide');
+    spawnDust(W * 0.5, H * 0.5, 0, 0, 34);
+  }
+
+  /* ---------- input ---------- */
+  function pt(e){ return { x: e.clientX, y: e.clientY }; }
+
+  function onMove(e){
+    if (revealed || dissolving) return;
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen' && e.pointerType !== 'touch') return;
+    var p = pt(e);
+    if (e.pointerType === 'mouse'){
+      ret.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+      ret.classList.add('on');
+    }
+    if (lastPt) travel += Math.hypot(p.x - lastPt.x, p.y - lastPt.y);
+    if (!started && travel >= 14){
+      started = true;
+      if (hintEl) hintEl.classList.add('hide');
+    }
+    if (!started){ lastPt = p; return; }
+    if (lastPt) segment(lastPt, p);
+    else { stamp(p.x, p.y); spawnDust(p.x, p.y, 0, -1, 5); }
+    lastPt = p;
+    checkCoverage(performance.now());
+  }
+
+  function onDown(e){
+    if (revealed || dissolving) return;
+    travel = 99;
+    if (!started){ started = true; if (hintEl) hintEl.classList.add('hide'); }
+    var p = pt(e);
+    lastPt = p;
+    stamp(p.x, p.y);
+    spawnDust(p.x, p.y, 0, -1, 7);
+    checkCoverage(performance.now());
+  }
+
+  cover.addEventListener('pointermove', onMove, { passive: true });
+  cover.addEventListener('pointerdown', onDown, { passive: true });
+  cover.addEventListener('pointerup', function(){ lastPt = null; }, { passive: true });
+  cover.addEventListener('pointerleave', function(){
+    lastPt = null;
+    ret.classList.remove('on');
+  }, { passive: true });
+
+  // fallback for browsers without pointer events
+  if (!window.PointerEvent){
+    cover.addEventListener('mousemove', onMove);
+    cover.addEventListener('touchmove', function(e){
+      if (e.cancelable) e.preventDefault();
+      if (e.touches && e.touches[0]) onMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, pointerType: 'touch' });
+    }, { passive: false });
+  }
+
+  if (clearBtn) clearBtn.addEventListener('click', function(e){ e.stopPropagation(); dissolve(); });
+  if (resetBtn) resetBtn.addEventListener('click', function(e){ e.stopPropagation(); bury(); });
+
+  window.addEventListener('keydown', function(e){
+    if (revealed || dissolving) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape'){
+      e.preventDefault();
+      dissolve();
+    }
+  });
+
+  document.querySelectorAll('[data-soon]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+
+  /* ---------- sizing ---------- */
+  var rt = 0;
+  function layout(){
+    var w = Math.max(1, Math.round(window.innerWidth));
+    var h = Math.max(1, Math.round(window.innerHeight));
+    W = w; H = h;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    [soil, dustC].forEach(function(c){
+      c.width = Math.round(W * DPR);
+      c.height = Math.round(H * DPR);
+      c.style.width = W + 'px';
+      c.style.height = H + 'px';
+    });
+    sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    brush = clamp(Math.min(W, H) * 0.115, 40, 96);
+    buildBrush();
+    tex = buildTexture();
+    resetGrid();
+    if (!revealed) paintSoil();
+  }
+
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(layout, 180);
+  });
+  window.addEventListener('orientationchange', function(){
+    clearTimeout(rt);
+    rt = setTimeout(layout, 260);
+  });
+
+  layout();
+})();
+</script>
+</body>
+</html>
