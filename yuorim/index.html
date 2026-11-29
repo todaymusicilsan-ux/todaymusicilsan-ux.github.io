@@ -887,7 +887,7 @@
 
   cover.addEventListener('pointermove', onMove, { passive: true });
   cover.addEventListener('pointerdown', onDown, { passive: true });
-  cover.addEventListener('pointerup', function(){ lastPt = null; }, { passive: true });
+  cover.addEventListener('pointerup', function(){ /* keep the trail continuous */ }, { passive: true });
   cover.addEventListener('pointerleave', function(){
     lastPt = null;
     ret.classList.remove('on');
