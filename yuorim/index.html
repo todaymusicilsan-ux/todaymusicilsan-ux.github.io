@@ -94,8 +94,10 @@
     display:flex;align-items:flex-end;justify-content:center;margin:0}
   .figure img{
     position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 91%,rgba(0,0,0,.42) 97%,transparent 100%);
-    mask-image:linear-gradient(180deg,#000 0%,#000 91%,rgba(0,0,0,.42) 97%,transparent 100%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 93%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#000 0%,#000 91%,rgba(0,0,0,.42) 97%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,#000 0%,#000 93%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#000 0%,#000 91%,rgba(0,0,0,.42) 97%,transparent 100%);
+    mask-composite:intersect;
   }
   .figure::after{ /* her shadow joins the machine's */
     content:"";position:absolute;z-index:0;left:50%;bottom:-1.2%;width:104%;height:26px;transform:translateX(-50%);
@@ -108,6 +110,8 @@
     filter:drop-shadow(-16px 8px 22px rgba(0,0,0,.8)) drop-shadow(0 20px 26px rgba(0,0,0,.55))}
   .deck-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
     -webkit-user-select:none;user-select:none}
+  .deckbox::after{content:"";position:absolute;left:8%;right:8%;bottom:-1.5%;height:8%;z-index:0;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent 72%);filter:blur(4px)}
 
   .bay{position:absolute;left:51.78%;top:47.15%;width:40.19%;height:29.72%;overflow:hidden;
     border-radius:1cqw;z-index:2}
@@ -181,11 +185,14 @@
 
   /* ---------------- the tapes on the table ---------------- */
   .tapes-wrap{grid-area:tapes;position:relative;z-index:5;padding-top:clamp(4px,1vh,10px)}
-  .tapes{list-style:none;display:flex;align-items:flex-start;gap:clamp(4px,.8vw,14px);
-    margin:0;padding:2px 0 8px;min-width:0}
+  .tapes{list-style:none;display:flex;align-items:flex-start;justify-content:center;
+    gap:clamp(6px,1.1vw,20px);margin:0;padding:2px 0 8px;min-width:0}
   .tapes li{flex:0 0 auto}
+  .tapes li:nth-child(2){margin-top:clamp(4px,.9vh,12px)}
+  .tapes li:nth-child(3){margin-top:clamp(-8px,-.4vh,-1px)}
+  .tapes li:nth-child(4){margin-top:clamp(6px,1.2vh,16px)}
   .tape{
-    position:relative;display:block;width:clamp(102px,11.2vw,172px);aspect-ratio:1240/800;
+    position:relative;display:block;width:clamp(108px,11.8vw,182px);aspect-ratio:1240/800;
     padding:0;border:0;background:none;cursor:pointer;text-align:left;
     transform:rotate(var(--r,0deg)) translate(var(--tx,0),var(--ty,0));
     filter:drop-shadow(0 12px 14px rgba(0,0,0,.66));
