@@ -143,7 +143,7 @@
     display:flex;align-items:flex-end;justify-content:center}
   .subject::before{
     content:"";position:absolute;left:50%;bottom:20%;width:92%;height:56%;transform:translateX(-50%);
-    background:radial-gradient(closest-side,rgba(124,58,237,.46),rgba(124,58,237,.12) 54%,transparent 72%);
+    background:radial-gradient(closest-side,rgba(124,58,237,.34),rgba(124,58,237,.09) 54%,transparent 72%);
     filter:blur(16px);z-index:0;pointer-events:none;
   }
   .subject img{
@@ -193,8 +193,8 @@
   /* the bay where the cassette sits */
   .bay{position:absolute;left:17.84%;top:23.23%;width:52.19%;height:45.45%;overflow:hidden;
     border-radius:1.4cqw;z-index:2}
-  .tape-mount{position:absolute;left:50%;top:50%;width:84%;transform:translate(-50%,-50%);
-    aspect-ratio:1240/800;-webkit-user-select:none;user-select:none}
+  .tape-mount{position:absolute;left:50%;top:50%;width:86%;transform:translate(-50%,-50%);
+    aspect-ratio:1240/800;-webkit-user-select:none;user-select:none;display:none}
   .tape-mount img{display:block;width:100%;height:100%;object-fit:contain}
   .bay-tint{position:absolute;inset:0;background:var(--tape,#ff2f92);mix-blend-mode:multiply;
     -webkit-mask-image:url(label_mask.webp);mask-image:url(label_mask.webp);
@@ -227,6 +227,7 @@
   .bay-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;
     font-family:var(--mono);font-size:1.35cqw;letter-spacing:.34em;color:rgba(212,212,216,.28);
     text-shadow:0 1px 2px #000;pointer-events:none}
+  .player.has-tape .tape-mount{display:block}
   .player.has-tape .bay-tint,
   .player.has-tape .bay-label,
   .player.has-tape .spool,
@@ -253,7 +254,7 @@
   .key:nth-child(6){left:71.97%;width:13.96%}
   .key:nth-child(7){left:85.93%;width:14.09%}
   .key img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-  .key span{position:absolute;left:0;right:0;top:40%;text-align:center;pointer-events:none;
+  .key span{position:absolute;left:0;right:0;top:21%;text-align:center;pointer-events:none;
     font-family:var(--mono);font-size:1.55cqw;letter-spacing:.02em;color:rgba(255,255,255,.5);
     mix-blend-mode:screen;text-shadow:0 1px 0 rgba(0,0,0,.7)}
   .key:hover img{filter:brightness(1.07)}
