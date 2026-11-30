@@ -165,21 +165,16 @@
     content:"";position:absolute;z-index:0;left:50%;bottom:-1%;width:112%;height:30px;transform:translateX(-50%);
     background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent 76%);filter:blur(4px);pointer-events:none
   }
-  .deck::before{
-    content:"";position:absolute;left:2%;right:2%;bottom:0;height:1px;z-index:2;pointer-events:none;
-    background:linear-gradient(90deg,transparent,rgba(212,212,216,.22) 18%,rgba(212,212,216,.22) 82%,transparent);
-    box-shadow:0 0 24px rgba(124,58,237,.35)
-  }
   .deck::after{
-    content:"";position:absolute;left:6%;right:6%;bottom:-6px;height:56px;z-index:0;pointer-events:none;
-    background:radial-gradient(60% 100% at 42% 0%,rgba(227,189,136,.16),transparent 72%);
-    filter:blur(10px)
+    content:"";position:absolute;left:4%;right:4%;bottom:-10px;height:70px;z-index:0;pointer-events:none;
+    background:radial-gradient(58% 100% at 46% 0%,rgba(227,189,136,.14),transparent 74%);
+    filter:blur(12px)
   }
 
   /* ---------- the real machine ---------- */
   .player{
     position:relative;z-index:3;flex:0 0 auto;
-    width:clamp(288px,32.4vw,520px);margin-left:clamp(-52px,-2.7vw,-12px);margin-bottom:clamp(0px,.5vh,6px);
+    width:clamp(268px,26.6vw,442px);margin-left:clamp(-46px,-2.4vw,-10px);margin-bottom:clamp(0px,.4vh,5px);
   }
   .deckbox{position:relative;width:100%;aspect-ratio:1418/792;container-type:inline-size;
     filter:drop-shadow(0 26px 34px rgba(0,0,0,.72))}
@@ -265,7 +260,7 @@
   .key[disabled] span{color:rgba(194,24,60,.55)}
 
   /* ---------- readout under the machine ---------- */
-  .hud{margin-top:clamp(4px,.7vh,9px);padding:0 .4cqw}
+  .hud{margin-top:clamp(3px,.5vh,7px);padding:0 .3cqw}
   .hud-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
     font-family:var(--mono);font-size:clamp(7.2px,.74vw,9px);letter-spacing:.2em;color:#8a8398}
   .hud-track{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8d2e4}
@@ -453,8 +448,7 @@
     .subject::before{bottom:8%;height:64%}
     .subject figcaption{font-size:6.2px;letter-spacing:.14em;top:0;left:0}
     .subject .bracket{display:none}
-    .deck::before{left:8%;right:8%}
-    .player{width:min(92vw,392px);margin-left:0;margin-bottom:0;flex:0 0 auto}
+    .player{width:min(90vw,368px);margin-left:0;margin-bottom:0;flex:0 0 auto}
     .deckbox{filter:drop-shadow(0 16px 20px rgba(0,0,0,.7))}
     .hud-row{font-size:7px;letter-spacing:.14em}
     .shelf{gap:4px}
