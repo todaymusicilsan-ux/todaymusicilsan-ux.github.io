@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08070a">
+<meta name="theme-color" content="#ffffff">
 <title>YUORIM — 미래에서 온 살인로봇 유오림</title>
 <meta name="description" content="A killer robot from the future.">
 <meta property="og:title" content="YUORIM — 미래에서 온 살인로봇 유오림">
@@ -11,25 +11,25 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://todaymusicilsan-ux.github.io/yuorim/">
 <meta property="og:site_name" content="YUORIM">
-<meta property="og:image" content="https://todaymusicilsan-ux.github.io/yuorim/og-image.jpg?v=3">
+<meta property="og:image" content="https://todaymusicilsan-ux.github.io/yuorim/og-image.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="YUORIM — 미래에서 온 살인로봇 유오림">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="YUORIM — 미래에서 온 살인로봇 유오림">
 <meta name="twitter:description" content="A killer robot from the future.">
-<meta name="twitter:image" content="https://todaymusicilsan-ux.github.io/yuorim/og-image.jpg?v=3">
+<meta name="twitter:image" content="https://todaymusicilsan-ux.github.io/yuorim/og-image.jpg?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0a0d'/%3E%3Crect x='10' y='17' width='44' height='31' rx='3' fill='none' stroke='%23f3f1ed' stroke-width='2' opacity='.85'/%3E%3Ccircle cx='24' cy='32' r='5.5' fill='none' stroke='%23f3f1ed' stroke-width='2' opacity='.85'/%3E%3Ccircle cx='40' cy='32' r='5.5' fill='none' stroke='%23f3f1ed' stroke-width='2' opacity='.85'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#08070a;
-    --ink:#f3f1ed;
-    --mute:#8b8794;
-    --faint:#5f5b68;
-    --line:rgba(243,241,237,.13);
+    --bg:#ffffff;
+    --ink:#111111;
+    --mute:#6e6e6e;
+    --faint:#a0a0a0;
+    --line:rgba(17,17,17,.13);
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     --type:"Special Elite","Courier New",monospace;
     --sans:"Inter","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
@@ -55,11 +55,11 @@
     row-gap:clamp(6px,1.2vh,16px);
     padding:clamp(18px,2.6vw,40px) clamp(20px,4vw,64px) clamp(14px,2.2vw,28px);
     background:
-      radial-gradient(120% 70% at 58% 118%,rgba(36,26,48,.9) 0%,rgba(20,16,26,.55) 34%,rgba(8,7,10,0) 70%),
-      radial-gradient(70% 50% at 88% 88%,rgba(194,24,60,.07) 0%,rgba(194,24,60,0) 70%),
-      radial-gradient(90% 80% at 50% 30%,#0b0a0e 0%,#08070a 60%,#060508 100%);
+      radial-gradient(120% 74% at 52% 116%,rgba(0,0,0,.055) 0%,rgba(0,0,0,0) 62%),
+      radial-gradient(66% 52% at 86% 92%,rgba(0,0,0,.028) 0%,rgba(0,0,0,0) 72%),
+      linear-gradient(180deg,#ffffff 0%,#fdfdfd 56%,#f6f6f5 100%);
   }
-  .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.028;mix-blend-mode:overlay;
+  .grain{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.9'/></svg>");
     background-size:180px 180px;}
 
@@ -84,34 +84,32 @@
   .stage::before{ /* the pool of light on the floor */
     content:"";position:absolute;left:2%;right:2%;bottom:clamp(22px,3.2vh,34px);height:clamp(60px,9vh,110px);
     z-index:0;pointer-events:none;
-    background:radial-gradient(52% 100% at 52% 100%,rgba(255,226,186,.11),rgba(124,58,237,.06) 46%,transparent 74%);
-    filter:blur(8px)}
+    background:radial-gradient(54% 100% at 52% 100%,rgba(0,0,0,.115),rgba(0,0,0,.045) 46%,transparent 76%);
+    filter:blur(11px)}
   .stage::after{ /* the floor line */
     content:"";position:absolute;left:0;right:0;bottom:clamp(22px,3.2vh,34px);height:1px;z-index:2;pointer-events:none;
-    background:linear-gradient(90deg,transparent,rgba(243,241,237,.16) 22%,rgba(243,241,237,.16) 78%,transparent)}
+    background:linear-gradient(90deg,transparent,rgba(17,17,17,.10) 22%,rgba(17,17,17,.10) 78%,transparent)}
 
   .figure{position:relative;flex:1 1 0;min-width:0;max-width:clamp(190px,30vw,600px);height:100%;
     display:flex;align-items:flex-end;justify-content:center;margin:0}
   .figure img{
     position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;
-    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 93%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#000 0%,#000 91%,rgba(0,0,0,.42) 97%,transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(90deg,#000 0%,#000 93%,rgba(0,0,0,0) 100%),linear-gradient(180deg,#000 0%,#000 91%,rgba(0,0,0,.42) 97%,transparent 100%);
-    mask-composite:intersect;
+    /* the two photo edges of her cutout are already faded into transparency, so
+       she sits straight on the white; her shadow is drawn by .figure::after */
   }
   .figure::after{ /* her shadow joins the machine's */
-    content:"";position:absolute;z-index:0;left:50%;bottom:-1.2%;width:104%;height:26px;transform:translateX(-50%);
-    background:radial-gradient(closest-side,rgba(0,0,0,.92),transparent 74%);filter:blur(5px);pointer-events:none}
+    content:"";position:absolute;z-index:0;left:50%;bottom:0;width:92%;height:22px;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent 76%);filter:blur(10px);pointer-events:none}
 
   /* ---------------- the machine ---------------- */
   .machine{position:relative;z-index:2;flex:0 0 auto;width:clamp(220px,25vw,378px);
     margin-left:clamp(-96px,-6.4vw,-18px)}
   .deckbox{position:relative;width:100%;aspect-ratio:1182/895;container-type:inline-size;
-    filter:drop-shadow(-16px 8px 22px rgba(0,0,0,.8)) drop-shadow(0 20px 26px rgba(0,0,0,.55))}
+    filter:drop-shadow(-13px 9px 22px rgba(0,0,0,.17)) drop-shadow(0 18px 24px rgba(0,0,0,.11))}
   .deck-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
     -webkit-user-select:none;user-select:none}
   .deckbox::after{content:"";position:absolute;left:8%;right:8%;bottom:-1.5%;height:8%;z-index:0;pointer-events:none;
-    background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent 72%);filter:blur(4px)}
+    background:radial-gradient(closest-side,rgba(0,0,0,.26),transparent 72%);filter:blur(7px)}
 
   .bay{position:absolute;left:51.78%;top:47.15%;width:40.19%;height:29.72%;overflow:hidden;
     border-radius:1cqw;z-index:2}
@@ -172,13 +170,13 @@
   /* ---------------- readout ---------------- */
   .hud{position:absolute;left:4%;right:4%;top:calc(100% + clamp(7px,1.1vh,11px))}
   .hud-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    font-size:clamp(8px,.66vw,9.5px);letter-spacing:.16em;text-transform:lowercase;color:var(--mute)}
-  .hud-track{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9c4d1}
+    font-size:clamp(8px,.66vw,9.5px);letter-spacing:.16em;text-transform:lowercase;color:#5c5c5c}
+  .hud-track{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1d1d1d}
   .hud-time{font-variant-numeric:tabular-nums;color:var(--faint);white-space:nowrap}
   .hud-time .sep{opacity:.5;margin:0 4px}
-  .p-bar{position:relative;height:1px;margin-top:clamp(5px,.8vh,8px);background:rgba(243,241,237,.12);
+  .p-bar{position:relative;height:1px;margin-top:clamp(5px,.8vh,8px);background:rgba(17,17,17,.10);
     cursor:pointer;touch-action:none}
-  .p-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(243,241,237,.62)}
+  .p-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(17,17,17,.55)}
   .p-bar b{position:absolute;top:50%;left:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;
     background:var(--ink);opacity:0;transition:opacity .2s}
   .p-bar:hover b{opacity:.8}
@@ -195,7 +193,7 @@
     position:relative;display:block;width:clamp(108px,11.8vw,182px);aspect-ratio:1240/800;
     padding:0;border:0;background:none;cursor:pointer;text-align:left;
     transform:rotate(var(--r,0deg)) translate(var(--tx,0),var(--ty,0));
-    filter:drop-shadow(0 12px 14px rgba(0,0,0,.66));
+    filter:drop-shadow(0 9px 14px rgba(0,0,0,.20));
     transition:transform .42s cubic-bezier(.2,.75,.3,1),filter .42s;
     border-radius:4px;-webkit-tap-highlight-color:transparent;
   }
@@ -209,22 +207,22 @@
     line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tape .lbl i{font-style:normal;font-family:var(--mono);font-size:clamp(5.6px,.56vw,7px);letter-spacing:.06em;opacity:.62}
   .tape:hover{transform:rotate(0deg) translate(var(--tx,0),calc(var(--ty,0px) - 9px)) scale(1.035);
-    filter:drop-shadow(0 20px 22px rgba(0,0,0,.72))}
-  .tape:focus-visible{outline:1px solid rgba(243,241,237,.5);outline-offset:6px}
-  .tape.is-on{filter:drop-shadow(0 16px 20px rgba(0,0,0,.7)) drop-shadow(0 0 12px rgba(243,241,237,.14))}
+    filter:drop-shadow(0 16px 20px rgba(0,0,0,.26))}
+  .tape:focus-visible{outline:1px solid rgba(17,17,17,.45);outline-offset:6px}
+  .tape.is-on{filter:drop-shadow(0 13px 18px rgba(0,0,0,.24)) drop-shadow(0 0 10px rgba(17,17,17,.10))}
   .tape .dot{position:absolute;right:7%;bottom:7%;width:4px;height:4px;border-radius:50%;background:var(--ink);
     opacity:0;transition:opacity .3s}
   .tape.is-on .dot{opacity:.75}
 
   /* ---------------- foot ---------------- */
   .foot{grid-area:foot;position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;
-    gap:14px;font-size:clamp(7.6px,.62vw,9px);letter-spacing:.26em;color:#4f4b58;text-transform:uppercase}
+    gap:14px;font-size:clamp(7.6px,.62vw,9px);letter-spacing:.26em;color:#8c8c8c;text-transform:uppercase}
   #resetBtn{
     font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;padding:4px 0;
     cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s ease .5s,color .3s;
   }
   body.live #resetBtn{opacity:1;pointer-events:auto}
-  #resetBtn:hover{color:#b9b3c2}
+  #resetBtn:hover{color:#111111}
 
   /* ---------------- reveal ---------------- */
   .reveal{will-change:opacity,transform}
@@ -248,6 +246,7 @@
     transition:opacity .6s ease,visibility 0s linear .6s}
   #cover canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
   #soil{will-change:transform}
+  #glow{pointer-events:none}
   #dust{pointer-events:none}
 
   #hint{
@@ -296,10 +295,10 @@
   .reticle::before{content:"";position:absolute;inset:0;border:1px solid rgba(240,226,206,.34);border-radius:50%}
 
   .flyer{position:fixed;z-index:40;pointer-events:none;transform-origin:center;
-    filter:drop-shadow(0 22px 26px rgba(0,0,0,.8));
+    filter:drop-shadow(0 20px 24px rgba(0,0,0,.20));
     transition:transform .66s cubic-bezier(.36,.05,.16,1),opacity .66s ease}
 
-  noscript .fallback{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b0806;color:#cbb79c;
+  noscript .fallback{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#ffffff;color:#333333;
     font-family:var(--mono);letter-spacing:.2em;font-size:12px;text-align:center;padding:24px;line-height:2}
 
   /* ---------------- responsive ---------------- */
@@ -421,13 +420,13 @@
 
 <div id="cover">
   <canvas id="soil" aria-hidden="true"></canvas>
+  <canvas id="glow" aria-hidden="true"></canvas>
   <canvas id="dust" aria-hidden="true"></canvas>
-  <div id="status"><span>soil</span><span class="bar"><i></i></span><span id="pct">100%</span><span class="pips" aria-hidden="true"><i></i><i></i><i></i></span></div>
   <div id="hint">
-    <div class="big">sweep to reveal</div>
+    <div class="big">tap to reveal</div>
     <div class="ko">먼 미래를 훔쳐보시겠습니까?</div>
   </div>
-  <button id="clearBtn" type="button" aria-label="모래를 한 번에 걷어내기">clear</button>
+  <button id="clearBtn" type="button" aria-label="모래를 걷어내고 시작하기">reveal</button>
 </div>
 
 <noscript>
@@ -441,59 +440,39 @@
   var rnd = Math.random;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function ease(t){ return 1 - Math.pow(1 - t, 2.3); }
+
   var cover = document.getElementById('cover');
   var soil = document.getElementById('soil');
+  var glowC = document.getElementById('glow');
   var dustC = document.getElementById('dust');
   var hintEl = document.getElementById('hint');
-  var statusEl = document.getElementById('status');
-  var pctEl = document.getElementById('pct');
-  var barEl = statusEl ? statusEl.querySelector('.bar i') : null;
-  var pipEls = statusEl ? [].slice.call(statusEl.querySelectorAll('.pips i')) : [];
   var clearBtn = document.getElementById('clearBtn');
   var resetBtn = document.getElementById('resetBtn');
 
   var sctx = soil.getContext('2d');
+  var gctx = glowC.getContext('2d');
   var dctx = dustC.getContext('2d');
 
-  var W = 0, H = 0, DPR = 1, brush = 90;
-  var sprite = null, spriteD = 0;
-  var tex = null;
-  var CELL = 30, GW = 0, GH = 0, grid = null, clearedCells = 0, totalCells = 1;
-  var revealed = false, dissolving = false, started = false;
-  var lastPt = null, lastDir = { x: 0, y: -1 }, lastCheck = 0, travel = 0, pushAcc = 0;
-  var sweeps = 0, SWIPES = 3;
-  var particles = [], rafId = 0;
+  var W = 0, H = 0, DPR = 1, tex = null;
+  var state = 'idle';                 /* idle -> revealing -> done */
+  var particles = [], trail = [], rafId = 0, grainS = null;
+  var TRAIL_MS = 560;
 
-  /* ---------- reticle element (created here so markup stays clean) ---------- */
   var ret = document.createElement('div');
   ret.className = 'reticle';
   document.body.appendChild(ret);
 
-  /* ---------- helpers ---------- */
-  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
-
-  function setCoverage(removed){
-    var left = Math.max(0, Math.round((1-removed)*100));
-    if (pctEl) pctEl.textContent = left + '%';
-    if (barEl) barEl.style.transform = 'scaleX(' + clamp(removed,0,1).toFixed(3) + ')';
-  }
-
-  function paintPips(){
-    for (var i = 0; i < pipEls.length; i++) pipEls[i].classList.toggle('on', i < sweeps);
-  }
-
-  /* ---------- texture ---------- */
   var photo = new Image();
   var photoReady = false;
-  function maybeRepaint(){
-    if (revealed || dissolving) return;
-    tex = buildTexture();
-    soilPat = null;
-    if (clearedCells / totalCells < 0.02) paintSoil();
-  }
-  photo.onload = function(){ photoReady = true; maybeRepaint(); };
+  photo.onload = function(){
+    photoReady = true;
+    if (state === 'idle'){ tex = buildTexture(); paintSoil(); }
+  };
   photo.src = 'soil.webp';
 
+  /* ============================ the sand ============================ */
   var noiseTileCache = null;
   function getNoiseTile(){
     if (noiseTileCache) return noiseTileCache;
@@ -763,191 +742,43 @@
     sctx.restore();
   }
 
-  /* ---------- coverage grid ---------- */
-  function resetGrid(){
-    CELL = clamp(Math.round(Math.min(W, H) / 26), 20, 42);
-    GW = Math.ceil(W / CELL);
-    GH = Math.ceil(H / CELL);
-    grid = new Uint8Array(GW * GH);
-    clearedCells = 0;
-    totalCells = GW * GH || 1;
-    setCoverage(0);
+  /* ============================ grains ============================ */
+  function grainSprites(){
+    if (grainS) return grainS;
+    grainS = ['176,138,88', '224,182,124', '255,236,200'].map(function(col){
+      var s = 32, cv = document.createElement('canvas');
+      cv.width = cv.height = s;
+      var b = cv.getContext('2d');
+      var g = b.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      g.addColorStop(0, 'rgba(' + col + ',1)');
+      g.addColorStop(0.30, 'rgba(' + col + ',0.74)');
+      g.addColorStop(0.62, 'rgba(' + col + ',0.20)');
+      g.addColorStop(1, 'rgba(' + col + ',0)');
+      b.fillStyle = g;
+      b.fillRect(0, 0, s, s);
+      return cv;
+    });
+    return grainS;
   }
 
-  function markCells(cx, cy){
-    var rx = brush * 0.94 * WIDEN, ry = brush * 0.94;
-    var i0 = Math.max(0, ((cx - rx) / CELL) | 0), i1 = Math.min(GW - 1, ((cx + rx) / CELL) | 0);
-    var j0 = Math.max(0, ((cy - ry) / CELL) | 0), j1 = Math.min(GH - 1, ((cy + ry) / CELL) | 0);
-    for (var j = j0; j <= j1; j++){
-      var yy = j * CELL + CELL * 0.5, dy = (yy - cy) / ry;
-      for (var i = i0; i <= i1; i++){
-        var xx = i * CELL + CELL * 0.5, dx = (xx - cx) / rx;
-        if (dx * dx + dy * dy <= 1){
-          var k = j * GW + i;
-          if (!grid[k]){ grid[k] = 1; clearedCells++; }
-        }
-      }
-    }
-  }
-
-  /* ---------- erasing ---------- */
-  function buildBrush(){
-    var d = Math.ceil(brush * 2);
-    var s2 = Math.min(DPR, 2);
-    var c = document.createElement('canvas');
-    c.width = c.height = Math.round(d * s2);
-    var b = c.getContext('2d');
-    b.setTransform(s2, 0, 0, s2, 0, 0);
-    // dry sand comes away cleanly, with a ragged rim instead of a soft halo
-    var g = b.createRadialGradient(brush, brush, brush * 0.05, brush, brush, brush);
-    g.addColorStop(0, 'rgba(0,0,0,1)');
-    g.addColorStop(0.86, 'rgba(0,0,0,1)');
-    g.addColorStop(0.93, 'rgba(0,0,0,0.82)');
-    g.addColorStop(0.97, 'rgba(0,0,0,0.34)');
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    b.fillStyle = g;
-    b.fillRect(0, 0, d, d);
-    sprite = c;
-    spriteD = d;
-  }
-
-  /* ---------- the sand that gets pushed aside ---------- */
-  // one soft clump of real sand grain, long axis along the stroke, warm-lit
-  var WIDEN = 1.4;   // the hand is a little wider than it is long: a broad swath
-  var soilPat = null;
-
-  function getSandPattern(){
-    if (soilPat || !tex) return soilPat;
-    soilPat = sctx.createPattern(tex, 'repeat');
-    if (soilPat && soilPat.setTransform && window.DOMMatrix){
-      try { soilPat.setTransform(new DOMMatrix([W / tex.width, 0, 0, W / tex.width, 0, 0])); } catch (e) {}
-    }
-    return soilPat;
-  }
-
-  /* Sand shoved aside: real sand texture pushed just outside the swath, in slices
-     with a soft bell profile, plus the shadow it casts further out. Drawn on the
-     ground itself, so it combs into the sand instead of sitting on top of it. */
-  function depositPush(x, y, ang){
-    var pat = getSandPattern();
-    if (!pat) return;
-    var len = brush * 2.0;
-    var inner = brush * 1.34;         // starts just outside the swept swath
-    var thick = brush * 0.34;
-    var half = len / 2;
-    var S = 7, sh = thick / S;
-
-    sctx.save();
-    sctx.translate(x, y);
-    sctx.rotate(ang);
-    for (var k = -1; k <= 1; k += 2){
-      for (var j = 0; j < S; j++){
-        var t = (j + 0.5) / S;
-        var bell = Math.sin(Math.PI * t);
-        var d0 = inner + thick * (j / S);
-        var yy = (k < 0) ? -d0 - sh : d0;
-        // only onto sand that is still there: source-atop keeps it off the swept ground
-        sctx.globalCompositeOperation = 'source-atop';
-        sctx.fillStyle = pat;
-        sctx.globalAlpha = 0.55 * bell;
-        sctx.fillRect(-half, yy, len, sh + 0.8);
-        sctx.fillStyle = '#ffe1ac';
-        sctx.globalAlpha = 0.13 * bell;
-        sctx.fillRect(-half, yy, len, sh + 0.8);
-      }
-      // the shadow it throws further out, where the light is cut off
-      for (var j2 = 0; j2 < 4; j2++){
-        var u = (j2 + 0.5) / 4;
-        var dd = inner + thick + brush * (0.02 + 0.30 * (j2 / 4));
-        var yy2 = (k < 0) ? -dd - brush * 0.08 : dd;
-        sctx.globalCompositeOperation = 'source-atop';
-        sctx.fillStyle = '#170f09';
-        sctx.globalAlpha = 0.17 * (1 - u);
-        sctx.fillRect(-half, yy2, len, brush * 0.08 + 0.8);
-      }
-    }
-    sctx.restore();
-    sctx.globalAlpha = 1;
-    sctx.globalCompositeOperation = 'source-over';
-  }
-
-  function stamp(x, y, ang){
-    if (!sprite) buildBrush();
-    sctx.save();
-    sctx.globalCompositeOperation = 'destination-out';
-    if (ang === undefined){
-      sctx.drawImage(sprite, x - spriteD / 2, y - spriteD / 2, spriteD, spriteD);
-    } else {
-      // a broad swath across the direction of the stroke, like a hand pushing sand
-      sctx.translate(x, y);
-      sctx.rotate(ang);
-      sctx.scale(1, WIDEN);
-      sctx.drawImage(sprite, -spriteD / 2, -spriteD / 2, spriteD, spriteD);
-      sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    }
-    // fine grains trickling off the rim so the edge never reads as a clean line
-    for (var i = 0; i < 11; i++){
-      var a = rnd() * TAU, rr = brush * (0.66 + rnd() * 0.36);
-      var nr = brush * (0.09 + rnd() * 0.20);
-      var tx = x + Math.cos(a) * rr;
-      var ty = (ang === undefined) ? y + Math.sin(a) * rr : y + Math.sin(a) * rr * WIDEN;
-      sctx.globalAlpha = 0.45 + rnd() * 0.5;
-      sctx.drawImage(sprite, tx - nr / 2, ty - nr / 2, nr, nr);
-    }
-    sctx.globalAlpha = 1;
-    sctx.restore();
-    markCells(x, y);
-  }
-
-  function segment(a, b){
-    var dx = b.x - a.x, dy = b.y - a.y;
-    var dist = Math.sqrt(dx * dx + dy * dy);
-    if (dist > 1){
-      var m = 1 / dist;
-      lastDir.x = dx * m; lastDir.y = dy * m;
-    }
-    var ang = (dist > 1) ? Math.atan2(dy, dx) : undefined;
-    var step = Math.max(4, brush * 0.17);
-    var n = Math.max(1, Math.ceil(dist / step));
-    for (var i = 1; i <= n; i++){
-      var t = i / n;
-      var sx = a.x + dx * t, sy = a.y + dy * t;
-      stamp(sx, sy, ang);
-      if (ang !== undefined){
-        pushAcc += dist / n;
-        while (pushAcc >= brush * 0.42){
-          pushAcc -= brush * 0.42;
-          depositPush(sx, sy, ang);
-        }
-      }
-      if (i % 2 === 0) spawnDust(sx, sy, dx, dy, 2);
-    }
-    trackStroke(dist, ang);
-  }
-
-  /* ---------- dust ---------- */
-  function spawnDust(x, y, dx, dy, n){
+  /* one champagne grain: it leaves with its own slow curl, lifts on the air and
+     settles — the flight is what makes the sand read as dust rather than dots */
+  function grain(x, y, vx, vy, r, life){
     if (reduce) return;
-    var len = Math.sqrt(dx * dx + dy * dy);
-    var ux = len > 0.001 ? dx / len : 0, uy = len > 0.001 ? dy / len : -1;
-    var px = -uy, py = ux;
-    for (var i = 0; i < n; i++){
-      var side = rnd() < 0.5 ? -1 : 1;
-      var push = 0.55 + rnd() * 1.9;        // flung out along the sides of the stroke
-      var tone = rnd();
-      particles.push({
-        x: x + px * side * brush * (0.25 + rnd() * 0.45) + (rnd() - 0.5) * brush * 0.5,
-        y: y + py * side * brush * (0.25 + rnd() * 0.45) + (rnd() - 0.5) * brush * 0.5,
-        vx: px * side * push + ux * (0.25 + rnd() * 0.5) + (rnd() - 0.5) * 0.7,
-        vy: py * side * push + uy * (0.25 + rnd() * 0.5) + (rnd() - 0.5) * 0.7 - 0.55,
-        r: 0.35 + rnd() * 1.5,
-        g: 0.016 + rnd() * 0.044,
-        life: 24 + rnd() * 54,
-        max: 78,
-        col: tone > 0.58 ? '232,200,148' : (tone > 0.26 ? '158,124,80' : '74,56,38')
-      });
-    }
-    if (particles.length > 360) particles.splice(0, particles.length - 360);
+    var l = life || (34 + rnd() * 58);
+    var tone = rnd();
+    particles.push({
+      x: x, y: y, vx: vx, vy: vy,
+      curl: (rnd() - 0.5) * 0.05,
+      drag: 0.968 + rnd() * 0.020,
+      lift: 0.002 + rnd() * 0.006,
+      g: -0.004 + rnd() * 0.022,
+      r: r || (0.8 + rnd() * 2.2),
+      life: l, max: l,
+      a: 0.5 + rnd() * 0.45,
+      kind: tone > 0.58 ? 2 : (tone > 0.30 ? 1 : 0)
+    });
+    if (particles.length > 520) particles.shift();
     kick();
   }
 
@@ -956,265 +787,287 @@
   function frame(){
     rafId = 0;
     dctx.clearRect(0, 0, W, H);
+    var gs = null;
     for (var i = particles.length - 1; i >= 0; i--){
       var p = particles[i];
+      var ca = Math.cos(p.curl), sa = Math.sin(p.curl);
+      var nvx = p.vx * ca - p.vy * sa;
+      p.vy = p.vx * sa + p.vy * ca;
+      p.vx = nvx;
+      var lf = p.life / p.max;
+      p.vy -= p.lift * lf;
       p.vy += p.g;
       p.x += p.vx; p.y += p.vy;
-      p.vx *= 0.986; p.vy *= 0.986;
+      p.vx *= p.drag; p.vy *= p.drag;
       p.life--;
-      if (p.life <= 0 || p.y > H + 40){ particles.splice(i, 1); continue; }
-      var a = Math.min(1, (p.life / p.max) * 1.7) * 0.66;
-      dctx.fillStyle = 'rgba(' + p.col + ',' + a.toFixed(3) + ')';
-      dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, TAU); dctx.fill();
+      if (p.life <= 0 || p.y > H + 40 || p.x < -60 || p.x > W + 60){ particles.splice(i, 1); continue; }
+      var a = p.a * Math.min(1, (1 - lf) * 4.5) * Math.pow(lf, 0.55);
+      if (a <= 0.004) continue;
+      var rr = p.r * (0.62 + 0.5 * lf);
+      gs = gs || grainSprites();
+      if (p.kind === 2){
+        dctx.globalCompositeOperation = 'lighter';
+        dctx.globalAlpha = Math.min(1, a * 0.85);
+      } else {
+        dctx.globalCompositeOperation = 'source-over';
+        dctx.globalAlpha = a;
+      }
+      var dsz = rr * 5.4;
+      dctx.drawImage(gs[p.kind], p.x - dsz / 2, p.y - dsz / 2, dsz, dsz);
+      if (p.kind === 2 && rr > 1.3){
+        dctx.globalAlpha = Math.min(1, a * 0.9);
+        dctx.fillStyle = 'rgba(255,242,214,1)';
+        dctx.fillRect(p.x - 0.5, p.y - 0.5, 1.3, 1.3);
+      }
     }
-    if (particles.length) rafId = requestAnimationFrame(frame);
+    dctx.globalAlpha = 1;
+    dctx.globalCompositeOperation = 'source-over';
+    if (trail.length) paintTrail(performance.now());
+    if (particles.length || trail.length) rafId = requestAnimationFrame(frame);
   }
 
-  /* ---------- sweeps: three strokes and the sand is gone ---------- */
-  function sweepNeed(){ return Math.min(W, H) * 0.26; }
-
-  var strokeLen = 0, strokeDone = false, strokeDir = { x: 0, y: 0 }, strokeT = 0;
-
-  function endStroke(){
-    strokeLen = 0;
-    strokeDone = false;
-    strokeDir.x = 0; strokeDir.y = 0;
+  /* ============================ the light the hand leaves ============================ */
+  function addTrail(x, y){
+    if (reduce) return;
+    trail.push({ x: x, y: y, t: performance.now() });
+    if (trail.length > 80) trail.shift();
+    kick();
   }
 
-  function trackStroke(dist, ang){
-    if (revealed || dissolving || ang === undefined) return;
-    // a sharp reversal is a new stroke, and so is a pause between strokes
-    var nx = Math.cos(ang), ny = Math.sin(ang);
-    var d = nx * strokeDir.x + ny * strokeDir.y;
-    if (strokeLen > brush * 0.5 && d < -0.35) endStroke();
-    strokeDir.x = nx; strokeDir.y = ny;
-    strokeLen += dist;
-    clearTimeout(strokeT);
-    strokeT = setTimeout(endStroke, 240);
-    if (!strokeDone && strokeLen >= sweepNeed()){
-      strokeDone = true;
-      sweeps++;
-      paintPips();
-      if (sweeps >= SWIPES){ sweeps = SWIPES; dissolve(); }
+  function trailPath(from, to){
+    gctx.beginPath();
+    gctx.moveTo(trail[from].x, trail[from].y);
+    for (var i = from + 1; i < to; i++){
+      var mx = (trail[i].x + trail[i + 1].x) / 2;
+      var my = (trail[i].y + trail[i + 1].y) / 2;
+      gctx.quadraticCurveTo(trail[i].x, trail[i].y, mx, my);
     }
+    gctx.lineTo(trail[to].x, trail[to].y);
   }
 
-  function checkCoverage(now){
-    if (now - lastCheck < 120) return;
-    lastCheck = now;
-    setCoverage(clearedCells / totalCells);
+  function paintTrail(now){
+    while (trail.length && now - trail[0].t > TRAIL_MS) trail.shift();
+    if (state !== 'idle'){ trail.length = 0; return; }
+    if (trail.length < 2) return;
+    gctx.clearRect(0, 0, W, H);
+    gctx.save();
+    gctx.globalCompositeOperation = 'lighter';
+    gctx.lineCap = 'round';
+    gctx.lineJoin = 'round';
+    gctx.strokeStyle = 'rgba(255,226,176,1)';
+
+    var wide = Math.min(W, H) * 0.17;
+
+    trailPath(0, trail.length - 1);
+    gctx.globalAlpha = 0.10;
+    gctx.lineWidth = wide;
+    gctx.stroke();
+    gctx.globalAlpha = 0.13;
+    gctx.lineWidth = wide * 0.30;
+    gctx.stroke();
+
+    var head = Math.max(2, Math.round(trail.length * 0.45));
+    var hFrom = Math.max(0, trail.length - head - 1);
+    if (hFrom < trail.length - 1) trailPath(hFrom, trail.length - 1);
+    gctx.globalAlpha = 0.22;
+    gctx.lineWidth = Math.max(2, wide * 0.10);
+    gctx.stroke();
+    gctx.globalAlpha = 0.52;
+    gctx.lineWidth = 1.4;
+    gctx.stroke();
+    gctx.restore();
   }
 
-  /* ---------- reveal: the rest of the sand is shoved off in the stroke direction ---------- */
-  function dissolve(){
-    if (dissolving || revealed || !tex) return;
-    dissolving = true;
+  /* ============================ the reveal ============================ */
+  /* One tap. From that point the sand lifts away on a slow breath of light:
+     a champagne bloom, a bright edge travelling outward, grains torn off the
+     edge and carried up, and the whole dark film dissolving into it. */
+  function reveal(x, y){
+    if (state !== 'idle') return;
+    state = 'revealing';
     if (hintEl) hintEl.classList.add('hide');
-    // the card is already rising behind the sand as it goes
+    ret.classList.remove('on');
+    trail.length = 0;
+    gctx.clearRect(0, 0, W, H);
+
     document.documentElement.classList.remove('covered');
     document.body.classList.add('live');
 
-
-    var ox = lastPt ? lastPt.x : W / 2;
-    var oy = lastPt ? lastPt.y : H / 2;
-    var ux = lastDir.x, uy = lastDir.y;
-    var m = Math.sqrt(ux * ux + uy * uy);
-    if (m < 1e-3){ ux = 0; uy = -1; m = 1; }
-    ux /= m; uy /= m;
-    var ang = Math.atan2(uy, ux);
-    var reach = Math.hypot(W, H);
-    var BIG = reach * 1.5;
-    var dur = reduce ? 300 : 780;
+    var maxR = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) * 1.14;
+    var dur = reduce ? 460 : 1560;
     var t0 = performance.now();
-    var lastFront = -reach;
-    if (!reduce) spawnDust(ox, oy, ux * 40, uy * 40, 18);
+    var faded = false;
+
+    if (!reduce){
+      for (var i = 0; i < 80; i++){
+        var a = rnd() * TAU, sp = 0.6 + Math.pow(rnd(), 0.7) * 3.6;
+        grain(x + Math.cos(a) * (4 + rnd() * 10), y + Math.sin(a) * (4 + rnd() * 10),
+              Math.cos(a) * sp, Math.sin(a) * sp - 0.4,
+              0.8 + rnd() * 2.4, 44 + rnd() * 80);
+      }
+    }
 
     function step(now){
       var t = clamp((now - t0) / dur, 0, 1);
-      var e = 1 - Math.pow(1 - t, 2.5);
-      var front = -reach * 0.3 + reach * 1.65 * e;
+      var e = ease(t);
+      var R = Math.max(2, maxR * e);
 
+      // the sand lifts away from where the finger landed
       sctx.save();
-      sctx.translate(ox, oy);
-      sctx.rotate(ang);
       sctx.globalCompositeOperation = 'destination-out';
-      sctx.globalAlpha = 1;
-      var g = sctx.createLinearGradient(front - reach * 0.16, 0, front + reach * 0.05, 0);
+      var g = sctx.createRadialGradient(x, y, R * 0.30, x, y, R);
       g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(0.52, 'rgba(0,0,0,1)');
+      g.addColorStop(0.68, 'rgba(0,0,0,0.93)');
+      g.addColorStop(0.80, 'rgba(0,0,0,0.68)');
+      g.addColorStop(0.90, 'rgba(0,0,0,0.34)');
+      g.addColorStop(0.96, 'rgba(0,0,0,0.12)');
       g.addColorStop(1, 'rgba(0,0,0,0)');
       sctx.fillStyle = g;
-      sctx.fillRect(front - BIG, -BIG, BIG, BIG * 2);
+      sctx.beginPath();
+      sctx.arc(x, y, R, 0, TAU);
+      sctx.fill();
       sctx.restore();
 
-      if (!reduce && front > lastFront){
-        // grains lifted off the moving edge of the sand
-        for (var k = 0; k < 3; k++){
-          var along = (rnd() - 0.5) * reach * 1.2;
-          var gx = ox + Math.cos(ang) * front - Math.sin(ang) * along;
-          var gy = oy + Math.sin(ang) * front + Math.cos(ang) * along;
-          spawnDust(gx, gy, Math.cos(ang) * 26, Math.sin(ang) * 26, 1);
+      // a curtain of light opening, with its bright travelling edge
+      gctx.clearRect(0, 0, W, H);
+      gctx.save();
+      gctx.globalCompositeOperation = 'lighter';
+      var fade = 1 - e * 0.55;
+      var bloom = gctx.createRadialGradient(x, y, 0, x, y, R * 1.04);
+      bloom.addColorStop(0, 'rgba(255,238,206,' + (0.16 * fade).toFixed(3) + ')');
+      bloom.addColorStop(0.46, 'rgba(255,224,176,' + (0.085 * fade).toFixed(3) + ')');
+      bloom.addColorStop(0.80, 'rgba(255,222,170,0)');
+      gctx.fillStyle = bloom;
+      gctx.beginPath(); gctx.arc(x, y, R * 1.04, 0, TAU); gctx.fill();
+
+      var rim = gctx.createRadialGradient(x, y, R * 0.84, x, y, R * 1.01);
+      rim.addColorStop(0, 'rgba(255,226,178,0)');
+      rim.addColorStop(0.40, 'rgba(255,232,192,' + (0.26 * fade).toFixed(3) + ')');
+      rim.addColorStop(0.72, 'rgba(255,246,224,' + (0.62 * fade).toFixed(3) + ')');
+      rim.addColorStop(1, 'rgba(255,236,200,0)');
+      gctx.fillStyle = rim;
+      gctx.beginPath(); gctx.arc(x, y, R * 1.01, 0, TAU); gctx.fill();
+      gctx.restore();
+
+      if (!reduce && R > 4){
+        var n = t < 0.92 ? 14 : 5;
+        for (var k = 0; k < n; k++){
+          var ang = rnd() * TAU;
+          var rr = R * (0.90 + rnd() * 0.12);
+          var spd = 0.5 + rnd() * 2.4;
+          grain(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr,
+                Math.cos(ang) * spd, Math.sin(ang) * spd - 0.35,
+                0.7 + rnd() * 2.0, 40 + rnd() * 66);
         }
-        lastFront = front;
       }
 
-      setCoverage(Math.max(clearedCells / totalCells, e));
+      if (!faded && t > 0.62){ faded = true; cover.classList.add('revealed'); }
       if (t < 1) requestAnimationFrame(step);
-      else finishReveal();
+      else finish();
     }
     requestAnimationFrame(step);
   }
 
-  function finishReveal(){
-    revealed = true;
-    dissolving = false;
-    clearTimeout(finishReveal._t);
-    cover.classList.add('revealed');
+  function finish(){
+    state = 'done';
     cover.setAttribute('aria-hidden', 'true');
-    document.documentElement.classList.remove('covered');
-    document.body.classList.add('live');
-    paintPips();
-    if (barEl) barEl.style.transform = 'scaleX(1)';
-    if (pctEl) pctEl.textContent = '0%';
-    finishReveal._t = setTimeout(function(){
+    setTimeout(function(){
+      if (state !== 'done') return;
       particles.length = 0;
       if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       dctx.clearRect(0, 0, W, H);
+      gctx.clearRect(0, 0, W, H);
       sctx.clearRect(0, 0, W, H);
-      }, 1400);
+    }, 1400);
   }
 
+  /* ============================ input ============================ */
+  function onMove(e){
+    if (state !== 'idle') return;
+    var x = e.clientX, y = e.clientY;
+    ret.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    ret.classList.add('on');
+    addTrail(x, y);
+    if (!reduce && rnd() < 0.5){
+      var a = rnd() * TAU, sp = 0.10 + rnd() * 0.50;
+      grain(x + (rnd() - 0.5) * 12, y + (rnd() - 0.5) * 12,
+            Math.cos(a) * sp, Math.sin(a) * sp - 0.16,
+            0.6 + rnd() * 1.4, 28 + rnd() * 34);
+    }
+  }
+
+  function onDown(e){
+    if (state !== 'idle') return;
+    var x = (e && typeof e.clientX === 'number') ? e.clientX : W / 2;
+    var y = (e && typeof e.clientY === 'number') ? e.clientY : H / 2;
+    reveal(x, y);
+  }
+
+  cover.addEventListener('pointermove', onMove, { passive: true });
+  cover.addEventListener('pointerdown', onDown, { passive: true });
+  cover.addEventListener('pointerleave', function(){ ret.classList.remove('on'); }, { passive: true });
+  cover.addEventListener('pointercancel', function(){ ret.classList.remove('on'); }, { passive: true });
+
+  if (clearBtn) clearBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    onDown(null);
+  });
+
+  window.addEventListener('keydown', function(e){
+    if (state !== 'idle') return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape'){
+      e.preventDefault();
+      reveal(W / 2, H * 0.56);
+    }
+  });
+
+  /* ============================ set in, lay out, reset ============================ */
   function bury(){
-    clearTimeout(finishReveal._t);
-    revealed = false;
-    dissolving = false;
-    started = false;
-    lastPt = null;
-    travel = 0;
-    pushAcc = 0;
-    endStroke();
-    sweeps = 0;
-    lastDir.x = 0; lastDir.y = -1;
+    state = 'idle';
     particles.length = 0;
+    trail.length = 0;
     if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
     dctx.clearRect(0, 0, W, H);
+    gctx.clearRect(0, 0, W, H);
+    sctx.clearRect(0, 0, W, H);
     tex = buildTexture();
-    soilPat = null;
     paintSoil();
-    resetGrid();
-    paintPips();
     cover.classList.remove('revealed');
     cover.removeAttribute('aria-hidden');
     document.documentElement.classList.add('covered');
     document.body.classList.remove('live');
     if (hintEl) hintEl.classList.remove('hide');
-  }
-
-  /* ---------- input ---------- */
-  function pt(e){ return { x: e.clientX, y: e.clientY }; }
-
-  function onMove(e){
-    if (revealed || dissolving) return;
-    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen' && e.pointerType !== 'touch') return;
-    var p = pt(e);
-    if (e.pointerType === 'mouse'){
-      ret.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
-      ret.classList.add('on');
-    }
-    if (lastPt) travel += Math.hypot(p.x - lastPt.x, p.y - lastPt.y);
-    if (!started && travel >= 14){
-      started = true;
-      if (hintEl) hintEl.classList.add('hide');
-    }
-    if (!started){ lastPt = p; return; }
-    if (lastPt){
-      var jump = Math.hypot(p.x - lastPt.x, p.y - lastPt.y);
-      if (jump > Math.max(320, brush * 2.6)){
-        // the pointer teleported (entered the frame, tab switch): no trail for it
-        stamp(p.x, p.y);
-        lastPt = p;
-        return;
-      }
-      segment(lastPt, p);
-    } else {
-      stamp(p.x, p.y);
-      spawnDust(p.x, p.y, 0, -1, 5);
-    }
-    lastPt = p;
-    checkCoverage(performance.now());
-  }
-
-  function onDown(e){
-    if (revealed || dissolving) return;
-    travel = 99;
-    endStroke();
-    if (!started){ started = true; if (hintEl) hintEl.classList.add('hide'); }
-    var p = pt(e);
-    lastPt = p;
-    stamp(p.x, p.y);
-    spawnDust(p.x, p.y, 0, -1, 6);
-    checkCoverage(performance.now());
-  }
-
-  cover.addEventListener('pointermove', onMove, { passive: true });
-  cover.addEventListener('pointerdown', onDown, { passive: true });
-  cover.addEventListener('pointerup', function(){ /* keep the trail continuous */ }, { passive: true });
-  cover.addEventListener('pointerleave', function(){
-    lastPt = null;
-    endStroke();
     ret.classList.remove('on');
-  }, { passive: true });
-
-  // fallback for browsers without pointer events
-  if (!window.PointerEvent){
-    cover.addEventListener('mousemove', onMove);
-    cover.addEventListener('touchmove', function(e){
-      if (e.cancelable) e.preventDefault();
-      if (e.touches && e.touches[0]) onMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY, pointerType: 'touch' });
-    }, { passive: false });
   }
 
-  if (clearBtn) clearBtn.addEventListener('click', function(e){ e.stopPropagation(); dissolve(); });
-  if (resetBtn) resetBtn.addEventListener('click', function(e){ e.stopPropagation(); bury(); });
-
-  window.addEventListener('keydown', function(e){
-    if (revealed || dissolving) return;
-    var tag = (e.target && e.target.tagName) || '';
-    if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return;
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape'){
-      e.preventDefault();
-      dissolve();
-    }
-  });
+  if (resetBtn) resetBtn.addEventListener('click', function(e){ e.preventDefault(); bury(); });
 
   document.querySelectorAll('[data-soon]').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault(); });
   });
 
-  /* ---------- sizing ---------- */
   var rt = 0;
   function layout(){
     var w = Math.max(1, Math.round(window.innerWidth));
     var h = Math.max(1, Math.round(window.innerHeight));
     W = w; H = h;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    [soil, dustC].forEach(function(c){
+    [soil, glowC, dustC].forEach(function(c){
       c.width = Math.round(W * DPR);
       c.height = Math.round(H * DPR);
       c.style.width = W + 'px';
       c.style.height = H + 'px';
     });
     sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    gctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    // a wide hand: two or three strokes cover the screen
-    brush = clamp(Math.min(W, H) * 0.34, 104, 190);
-    buildBrush();
-    tex = buildTexture();
-    soilPat = null;
-    var rd = Math.round(brush * 0.42);
-    ret.style.width = ret.style.height = rd + 'px';
-    ret.style.margin = (-rd / 2) + 'px 0 0 ' + (-rd / 2) + 'px';
-    resetGrid();
-    if (!revealed) paintSoil();
+    if (state === 'idle'){
+      tex = buildTexture();
+      paintSoil();
+    }
   }
 
   window.addEventListener('resize', function(){
