@@ -321,7 +321,12 @@
   .sh-top .ln{flex:1 1 auto;height:1px;background:linear-gradient(90deg,rgba(212,212,216,.18),rgba(212,212,216,.03))}
   .sh-top .hint{color:#8f89a4}
   .sh-top .hint b{color:#c2183c;font-weight:400}
-  .sh-top .serial{color:#4b4759;letter-spacing:.14em}
+  .sh-top .np{display:flex;align-items:center;gap:7px;color:#b7b1c6;letter-spacing:.16em;white-space:nowrap;
+    max-width:34%;overflow:hidden}
+  .sh-top .np b{width:5px;height:5px;border-radius:50%;background:#3a3648;flex:0 0 auto}
+  .sh-top .np.on{color:#f0ecf8}
+  .sh-top .np.on b{background:#c6ff3d;box-shadow:0 0 10px #9bff1e;animation:pulse 1.4s ease-in-out infinite}
+  .sh-top .np span{overflow:hidden;text-overflow:ellipsis}
   .tapes{list-style:none;display:flex;gap:clamp(9px,1.5vw,20px);margin:0;padding:2px 0 4px;min-width:0}
   .tapes li{flex:0 0 auto}
   .tape{
@@ -523,7 +528,8 @@
     .p-bar{margin-top:6px;height:6px}
     .shelf{gap:4px}
     .sh-top{font-size:6.6px;letter-spacing:.16em;gap:7px}
-    .sh-top .serial,.sh-top .hint{display:none}
+    .sh-top .hint{display:none}
+    .sh-top .np{max-width:46%}
     .tapes{overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;
       -webkit-overflow-scrolling:touch;gap:9px;padding:2px 0 6px}
     .tapes::-webkit-scrollbar{display:none}
@@ -640,9 +646,10 @@
       <span class="ln" aria-hidden="true"></span>
       <span class="hint">테이프를 누르면 <b>플레이어에 장착</b>되고 바로 재생됩니다</span>
       <span class="ln" aria-hidden="true"></span>
-      <span class="serial">SN 88-4-0819 · CH/_SIGNAL</span>
+      <span class="np" id="np"><b aria-hidden="true"></b><span id="npText">NO TAPE</span></span>
     </div>
     <ol class="tapes" id="tapes"></ol>
+    <!-- SIGNAL: SN 88-4-0819 · CH/_SIGNAL — next transmission not yet broadcast -->
   </section>
 
   <footer class="bottom">
@@ -1585,6 +1592,7 @@
   var counterEl = $("counter"), dTrack = $("dTrack"), dState = $("dState"), dTime = $("dTime"), dLoop = $("dLoop");
   var barEl = $("bar"), barFill = $("barFill"), barKnob = $("barKnob"), vuEl = $("vu");
   var bPlay = $("bPlay"), bStop = $("bStop"), bPrev = $("bPrev"), bNext = $("bNext");
+  var npEl = $("np"), npText = $("npText");
   var tapesEl = $("tapes");
 
   var vus = [];
@@ -1621,7 +1629,7 @@
 
     analyserNode = ac.createAnalyser();
     analyserNode.fftSize = 512;
-    analyserNode.smoothingTimeConstant = 0.75;
+    analyserNode.smoothingTimeConstant = 0.62;
     freqData = new Uint8Array(analyserNode.frequencyBinCount);
 
     master.connect(comp);
@@ -2049,6 +2057,7 @@
       bPlay.innerHTML = "&#9654;";
       bPlay.classList.remove("on");
       barEl.setAttribute("aria-valuenow", "0");
+      if (npEl) { npEl.classList.remove("on"); npText.textContent = "NO TAPE"; }
       return;
     }
     var t = TRACKS[loaded];
@@ -2063,6 +2072,10 @@
     dState.textContent = playing ? (mode === "file" ? "PLAY" : "PLAY · DEMO")
                                  : (stopped ? "STOP" : (elapsed() > 0.02 ? "PAUSE" : "LOADED"));
     dLoop.textContent = "LOOP " + mmss(dur);
+    if (npEl) {
+      npEl.classList.toggle("on", playing);
+      npText.textContent = "NOW · " + t.no + " " + t.title;
+    }
     paintTime();
   }
 
@@ -2083,13 +2096,15 @@
 
     if (playing && analyserNode) {
       analyserNode.getByteFrequencyData(freqData);
-      for (var i = 0; i < vus.length; i++) {
-        var lo = Math.floor(Math.pow(i / vus.length, 1.9) * 90) + 2;
-        var hi = Math.floor(Math.pow((i + 1) / vus.length, 1.9) * 90) + 3;
+      var top = Math.min(freqData.length, 240), bands = vus.length;
+      for (var i = 0; i < bands; i++) {
+        var lo = Math.max(1, Math.round(Math.pow(top, i / bands)));
+        var hi = Math.max(lo + 1, Math.round(Math.pow(top, (i + 1) / bands)));
         var sum = 0, n = 0;
         for (var k = lo; k < hi && k < freqData.length; k++) { sum += freqData[k]; n++; }
         var val = n ? sum / n : 0;
-        vus[i].style.height = Math.max(10, Math.min(100, (val / 150) * 100)) + "%";
+        var hgt = Math.pow(val / 255, 1.45) * 128;
+        vus[i].style.height = Math.max(8, Math.min(100, hgt)) + "%";
       }
     }
     rafId = requestAnimationFrame(frameLoop);
@@ -2190,7 +2205,14 @@
     tracks: TRACKS,
     get state() { return { loaded: loaded, playing: playing, mode: mode, elapsed: elapsed(), loop: loopDur, ctx: ac ? ac.state : null }; },
     load: function (i) { load(i, true); },
-    play: play, pause: pause, stop: stop, seek: seek
+    play: play, pause: pause, stop: stop, seek: seek,
+    get audio() {
+      if (!ac) return null;
+      var td = new Uint8Array(analyserNode.fftSize), pk = 0, rms = 0;
+      analyserNode.getByteTimeDomainData(td);
+      for (var i = 0; i < td.length; i++) { var d2_ = (td[i] - 128) / 128; pk = Math.max(pk, Math.abs(d2_)); rms += d2_ * d2_; }
+      return { state: ac.state, sampleRate: ac.sampleRate, peak: +pk.toFixed(3), rms: +Math.sqrt(rms / td.length).toFixed(3) };
+    }
   };
 })();
 </script>
