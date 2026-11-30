@@ -475,29 +475,29 @@
 
     // raking light from the upper left, shadow falling to the lower right
     var lg = x.createLinearGradient(0, 0, W * 0.85, H * 1.1);
-    lg.addColorStop(0, 'rgba(255,226,188,0.13)');
-    lg.addColorStop(0.42, 'rgba(255,226,188,0.03)');
-    lg.addColorStop(0.75, 'rgba(0,0,0,0.10)');
-    lg.addColorStop(1, 'rgba(0,0,0,0.24)');
+    lg.addColorStop(0, 'rgba(255,226,188,0.10)');
+    lg.addColorStop(0.42, 'rgba(255,226,188,0.025)');
+    lg.addColorStop(0.75, 'rgba(0,0,0,0.07)');
+    lg.addColorStop(1, 'rgba(0,0,0,0.17)');
     x.fillStyle = lg;
     x.fillRect(0, 0, W, H);
 
-    // loose surface grit caught by the light
-    var grains = Math.round(area / 300);
+    // loose dry grains caught by the light — fine and evenly scattered
+    var grains = Math.round(area / 260);
     for (var n = 0; n < grains; n++){
-      var a = 0.03 + rnd() * 0.15;
-      x.fillStyle = rnd() > 0.68
-        ? 'rgba(232,208,172,' + a.toFixed(3) + ')'
-        : 'rgba(9,6,4,' + (a * 1.25).toFixed(3) + ')';
-      x.fillRect(rnd() * W, rnd() * H, rnd() > 0.9 ? 1.6 : 1, 1);
+      var a = 0.02 + rnd() * 0.10;
+      x.fillStyle = rnd() > 0.66
+        ? 'rgba(226,202,168,' + a.toFixed(3) + ')'
+        : (rnd() > 0.40 ? 'rgba(150,124,96,' + (a * 0.9).toFixed(3) + ')' : 'rgba(10,7,5,' + (a * 1.1).toFixed(3) + ')');
+      x.fillRect(rnd() * W, rnd() * H, 1, 1);
     }
 
-    fillPattern(x, getNoiseTile(), 180, 0.10, 'overlay');
+    fillPattern(x, getNoiseTile(), 180, 0.055, 'overlay');
 
-    var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.20, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.66);
+    var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.22, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.66);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(0.62, 'rgba(0,0,0,0.14)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.56)');
+    vg.addColorStop(0.62, 'rgba(0,0,0,0.10)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.40)');
     x.fillStyle = vg;
     x.fillRect(0, 0, W, H);
     return c;
@@ -513,131 +513,67 @@
     x.setTransform(scale, 0, 0, scale, 0, 0);
     var area = W * H;
 
-    // 1) base earth, lit from the upper left
+    // 1) base earth, lit from the upper left — fine dry sand, warm and soft
     var g = x.createLinearGradient(0, 0, W * 0.85, H * 1.05);
-    g.addColorStop(0, '#3a2c21');
-    g.addColorStop(0.34, '#261c15');
-    g.addColorStop(0.70, '#171009');
-    g.addColorStop(1, '#0b0806');
+    g.addColorStop(0, '#5f4a38');
+    g.addColorStop(0.34, '#46352a');
+    g.addColorStop(0.70, '#2c211a');
+    g.addColorStop(1, '#1a120d');
     x.fillStyle = g;
     x.fillRect(0, 0, W, H);
 
-    // 2) broad damp and dry patches
-    var blot = Math.round(area / 20000);
-    for (var i = 0; i < blot; i++){
-      var cx = rnd() * W, cy = rnd() * H, r = 50 + rnd() * 210;
-      var gg = x.createRadialGradient(cx, cy, 0, cx, cy, r);
-      var warm = rnd() > 0.42;
-      gg.addColorStop(0, warm ? 'rgba(126,100,72,0.11)' : 'rgba(0,0,0,0.20)');
-      gg.addColorStop(0.6, warm ? 'rgba(96,74,52,0.05)' : 'rgba(0,0,0,0.08)');
-      gg.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = gg;
-      x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.fill();
-    }
+    // 3) granular relief, four fine scales — no coarse structure
+    fillPattern(x, reliefTile(256, 7, 3.6), 260, 0.10, 'overlay');
+    fillPattern(x, reliefTile(256, 18, 3.0), 96, 0.22, 'overlay');
+    fillPattern(x, reliefTile(256, 44, 2.0), 38, 0.34, 'overlay');
+    fillPattern(x, reliefTile(256, 110, 1.2), 15, 0.30, 'overlay');
 
-    // 3) granular relief, three scales
-    fillPattern(x, reliefTile(256, 5, 5.0), 320, 0.40, 'overlay');
-    fillPattern(x, reliefTile(256, 12, 4.2), 128, 0.52, 'overlay');
-    fillPattern(x, reliefTile(256, 34, 2.6), 46, 0.52, 'overlay');
-    fillPattern(x, reliefTile(256, 96, 1.6), 18, 0.34, 'overlay');
-
-    // 4) clods: irregular aggregates with a cast shadow and a lit shoulder
-    var clodCols = ['#2e2218', '#3a2b1e', '#241a12', '#453322', '#1c140f', '#54402a', '#61492f'];
-    var clods = Math.round(area / 1500);
-    for (var j = 0; j < clods; j++){
-      var qx = rnd() * W, qy = rnd() * H;
-      var rr = 2.2 + rnd() * 8.5;
-      var lobes = 2 + (rnd() * 3 | 0);
-      var rot = rnd() * TAU;
-      // cast shadow under the aggregate
-      x.globalAlpha = 0.14 + rnd() * 0.16;
-      x.fillStyle = '#000';
-      x.beginPath();
-      for (var L = 0; L < lobes; L++){
-        var ang = rot + (L / lobes) * TAU + rnd() * 0.6;
-        var dist = rr * 0.45;
-        x.ellipse(qx + Math.cos(ang) * dist + rr * 0.28, qy + Math.sin(ang) * dist + rr * 0.34,
-                  rr * (0.6 + rnd() * 0.45), rr * (0.42 + rnd() * 0.35), ang, 0, TAU);
-      }
-      x.fill();
-      // the aggregate itself
-      x.globalAlpha = 0.20 + rnd() * 0.30;
-      x.fillStyle = clodCols[(rnd() * clodCols.length) | 0];
-      x.beginPath();
-      for (var L2 = 0; L2 < lobes; L2++){
-        var ang2 = rot + (L2 / lobes) * TAU + rnd() * 0.6;
-        var dist2 = rr * 0.45;
-        x.ellipse(qx + Math.cos(ang2) * dist2, qy + Math.sin(ang2) * dist2,
-                  rr * (0.6 + rnd() * 0.45), rr * (0.42 + rnd() * 0.35), ang2, 0, TAU);
-      }
-      x.fill();
-      // lit shoulder on the upper left
-      if (rnd() > 0.45){
-        x.globalAlpha = 0.07 + rnd() * 0.10;
-        x.fillStyle = '#d3b184';
-        x.beginPath();
-        x.ellipse(qx - rr * 0.34, qy - rr * 0.40, rr * 0.7, rr * 0.4, rot, 0, TAU);
-        x.fill();
-      }
-    }
-    x.globalAlpha = 1;
-
-    // 4b) dry root hairs and organic flecks
-    var fibers = Math.round(area / 4200);
+    // 4b) a few dry flecks of leaf litter, tiny and sparse
+    var fibers = Math.round(area / 22000);
     for (var fb = 0; fb < fibers; fb++){
       var fx0 = rnd() * W, fy0 = rnd() * H;
-      var fl = 3 + rnd() * 11, fa = rnd() * TAU;
-      x.globalAlpha = 0.06 + rnd() * 0.13;
+      var fl = 2 + rnd() * 5, fa = rnd() * TAU;
+      x.globalAlpha = 0.05 + rnd() * 0.09;
       x.strokeStyle = rnd() > 0.5 ? '#c8a878' : '#6b563c';
-      x.lineWidth = 0.6 + rnd() * 0.5;
+      x.lineWidth = 0.5 + rnd() * 0.4;
       x.beginPath();
       x.moveTo(fx0, fy0);
-      x.quadraticCurveTo(fx0 + Math.cos(fa) * fl * 0.6 + (rnd() - 0.5) * 4,
-                         fy0 + Math.sin(fa) * fl * 0.6 + (rnd() - 0.5) * 4,
+      x.quadraticCurveTo(fx0 + Math.cos(fa) * fl * 0.6 + (rnd() - 0.5) * 2,
+                         fy0 + Math.sin(fa) * fl * 0.6 + (rnd() - 0.5) * 2,
                          fx0 + Math.cos(fa) * fl, fy0 + Math.sin(fa) * fl);
       x.stroke();
     }
     x.globalAlpha = 1;
 
-    // 5) fine grit
-    var grains = Math.round(area / 130);
+    // 5) fine grit, dense and small
+    var grains = Math.round(area / 90);
     for (var n = 0; n < grains; n++){
-      var a = 0.05 + rnd() * 0.32;
-      x.fillStyle = rnd() > 0.66
-        ? 'rgba(214,184,142,' + a.toFixed(3) + ')'
-        : (rnd() > 0.45 ? 'rgba(150,122,92,' + a.toFixed(3) + ')' : 'rgba(12,8,5,' + (a * 1.5).toFixed(3) + ')');
-      var sz = rnd() > 0.9 ? 1.7 : 1;
-      x.fillRect(rnd() * W, rnd() * H, sz, sz);
+      var a = 0.04 + rnd() * 0.20;
+      x.fillStyle = rnd() > 0.62
+        ? 'rgba(220,192,152,' + a.toFixed(3) + ')'
+        : (rnd() > 0.42 ? 'rgba(158,130,100,' + a.toFixed(3) + ')' : 'rgba(14,10,7,' + (a * 1.1).toFixed(3) + ')');
+      x.fillRect(rnd() * W, rnd() * H, 1, 1);
     }
 
-    // 6) a few small stones, matte and half sunk
-    var stones = Math.round(area / 46000);
-    for (var m = 0; m < stones; m++){
-      var px = rnd() * W, py = rnd() * H, pr = 2.5 + rnd() * 6;
-      x.save();
-      x.translate(px, py);
-      x.rotate(rnd() * TAU);
-      x.globalAlpha = 0.55 + rnd() * 0.25;
-      x.fillStyle = 'rgba(0,0,0,0.5)';
-      x.beginPath(); x.ellipse(pr * 0.22, pr * 0.30, pr * 0.98, pr * 0.76, 0, 0, TAU); x.fill();
-      var pg = x.createRadialGradient(-pr * 0.4, -pr * 0.45, pr * 0.05, 0, 0, pr);
-      pg.addColorStop(0, 'rgba(150,134,114,0.85)');
-      pg.addColorStop(0.5, 'rgba(92,80,68,0.9)');
-      pg.addColorStop(1, 'rgba(38,31,26,0.95)');
+    // 6) no stones: only a handful of slightly darker grains where sand packs
+    var packs = Math.round(area / 90000);
+    for (var m = 0; m < packs; m++){
+      var px = rnd() * W, py = rnd() * H, pr = 5 + rnd() * 16;
+      var pg = x.createRadialGradient(px, py, 0, px, py, pr);
+      pg.addColorStop(0, 'rgba(0,0,0,0.16)');
+      pg.addColorStop(1, 'rgba(0,0,0,0)');
       x.fillStyle = pg;
-      x.beginPath(); x.ellipse(0, 0, pr, pr * 0.74, 0, 0, TAU); x.fill();
-      x.restore();
+      x.beginPath(); x.arc(px, py, pr, 0, TAU); x.fill();
     }
-    x.globalAlpha = 1;
 
     // 7) micro-noise
-    fillPattern(x, getNoiseTile(), 180, 0.12, 'overlay');
+    fillPattern(x, getNoiseTile(), 180, 0.07, 'overlay');
 
     // 8) settle the edges into shadow
-    var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.20, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.64);
+    var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.22, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.64);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(0.66, 'rgba(0,0,0,0.16)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.52)');
+    vg.addColorStop(0.66, 'rgba(0,0,0,0.10)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.38)');
     x.fillStyle = vg;
     x.fillRect(0, 0, W, H);
 
@@ -652,7 +588,7 @@
     // device-pixel grit so the surface stays sharp on retina screens
     sctx.setTransform(1, 0, 0, 1, 0, 0);
     sctx.globalCompositeOperation = 'overlay';
-    sctx.globalAlpha = 0.085;
+    sctx.globalAlpha = 0.05;
     sctx.fillStyle = sctx.createPattern(getNoiseTile(), 'repeat');
     sctx.fillRect(0, 0, soil.width, soil.height);
     sctx.restore();
@@ -693,11 +629,13 @@
     c.width = c.height = Math.round(d * s2);
     var b = c.getContext('2d');
     b.setTransform(s2, 0, 0, s2, 0, 0);
-    var g = b.createRadialGradient(brush, brush, brush * 0.09, brush, brush, brush);
+    // dry sand gives way softly: the core is solid, the rim feathers out
+    var g = b.createRadialGradient(brush, brush, brush * 0.05, brush, brush, brush);
     g.addColorStop(0, 'rgba(0,0,0,1)');
-    g.addColorStop(0.52, 'rgba(0,0,0,1)');
-    g.addColorStop(0.80, 'rgba(0,0,0,0.66)');
-    g.addColorStop(0.94, 'rgba(0,0,0,0.22)');
+    g.addColorStop(0.38, 'rgba(0,0,0,1)');
+    g.addColorStop(0.60, 'rgba(0,0,0,0.86)');
+    g.addColorStop(0.78, 'rgba(0,0,0,0.52)');
+    g.addColorStop(0.91, 'rgba(0,0,0,0.18)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     b.fillStyle = g;
     b.fillRect(0, 0, d, d);
@@ -710,12 +648,14 @@
     sctx.save();
     sctx.globalCompositeOperation = 'destination-out';
     sctx.drawImage(sprite, x - spriteD / 2, y - spriteD / 2, spriteD, spriteD);
-    // uneven nibbles on the rim so the edge is never a clean circle
-    for (var i = 0; i < 3; i++){
-      var ang = rnd() * TAU, rr = brush * (0.56 + rnd() * 0.32);
-      var nr = brush * (0.34 + rnd() * 0.5);
+    // fine grains trickling off the rim so the edge never reads as a clean circle
+    for (var i = 0; i < 5; i++){
+      var ang = rnd() * TAU, rr = brush * (0.54 + rnd() * 0.34);
+      var nr = brush * (0.18 + rnd() * 0.30);
+      sctx.globalAlpha = 0.5 + rnd() * 0.5;
       sctx.drawImage(sprite, x + Math.cos(ang) * rr - nr / 2, y + Math.sin(ang) * rr - nr / 2, nr, nr);
     }
+    sctx.globalAlpha = 1;
     sctx.restore();
     markCells(x, y);
   }
@@ -743,11 +683,11 @@
         y: y + (rnd() - 0.5) * brush * 1.3,
         vx: dx * 0.018 + Math.cos(ang) * sp,
         vy: dy * 0.018 + Math.sin(ang) * sp - 0.45,
-        r: 0.5 + rnd() * 2.3,
-        g: 0.018 + rnd() * 0.05,
+        r: 0.35 + rnd() * 1.5,
+        g: 0.014 + rnd() * 0.042,
         life: 26 + rnd() * 58,
         max: 84,
-        col: tone > 0.66 ? '176,150,116' : (tone > 0.30 ? '120,94,68' : '52,40,30')
+        col: tone > 0.62 ? '204,178,142' : (tone > 0.28 ? '146,120,92' : '74,58,44')
       });
     }
     if (particles.length > 340) particles.splice(0, particles.length - 340);
