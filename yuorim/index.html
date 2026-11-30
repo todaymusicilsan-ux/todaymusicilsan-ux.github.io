@@ -501,11 +501,15 @@
     .tagline{font-size:clamp(19px,5.4vw,26px);margin-top:6px;max-width:none;line-height:1.34}
     .en{font-size:8.6px;letter-spacing:.12em;margin-top:6px;gap:7px}
     .statusline{display:none}
-    .deck{justify-content:center;align-items:flex-end;gap:0;padding-top:4px}
-    .subject{flex:0 0 auto;width:clamp(104px,32vw,180px);max-width:none;height:100%}
-    .subject figcaption{font-size:6.4px;letter-spacing:.14em;bottom:-2px}
+    .deck{flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;padding-top:2px}
+    .subject{flex:1 1 0;min-height:0;width:100%;max-width:none;height:auto;
+      display:flex;align-items:flex-end;justify-content:center}
+    .subject img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom center}
+    .subject::before{bottom:8%;height:64%}
+    .subject figcaption{font-size:6.2px;letter-spacing:.14em;top:0;left:0}
     .subject .bracket{display:none}
-    .player{width:clamp(186px,58vw,300px);margin-left:clamp(-26px,-6vw,-8px);margin-bottom:0;
+    .deck::before{left:12%;right:12%}
+    .player{width:min(88vw,352px);margin-left:0;margin-bottom:0;flex:0 0 auto;
       padding:8px 8px 7px;border-radius:14px}
     .player::before{border-radius:14px}
     .p-tape{height:clamp(56px,12.5vh,92px)}
