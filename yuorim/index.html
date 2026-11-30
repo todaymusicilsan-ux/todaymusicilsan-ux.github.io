@@ -65,8 +65,10 @@
   }
   .portrait img{
     width:100%;height:100%;object-fit:cover;object-position:50% 30%;
-    filter:grayscale(1) sepia(1) hue-rotate(212deg) saturate(2.4) contrast(1.08) brightness(.62);
-    opacity:.6;transform:scale(1.02);
+    /* original colour kept: the portrait's own purple spotlight sits with the site,
+       only a whisper of warm grade so it belongs to the gold sand */
+    filter:saturate(1.06) contrast(1.04) brightness(.9) sepia(.06);
+    opacity:.82;transform:scale(1.02);
     animation:drift 26s ease-in-out infinite alternate;
   }
   @keyframes drift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.4%,1.2%,0)}}
@@ -140,6 +142,21 @@
   body.live #resetBtn{opacity:1;pointer-events:auto}
   #resetBtn:hover{color:#f0eef4;border-color:rgba(194,24,60,.6)}
 
+  /* the hero card waits under the sand and rises as it is swept away */
+  .hero > *,.top,.bottom{will-change:opacity,transform}
+  html.covered .hero > *{opacity:0;transform:translateY(16px)}
+  html.covered .top,html.covered .bottom{opacity:0}
+  body.live .top{animation:fadeIn .8s ease .18s both}
+  body.live .bottom{animation:fadeIn .9s ease .34s both}
+  body.live .hero > *{animation:rise 1s cubic-bezier(.16,.72,.2,1) both}
+  body.live .hero > :nth-child(1){animation-delay:.06s}
+  body.live .hero > :nth-child(2){animation-delay:.12s}
+  body.live .hero > :nth-child(3){animation-delay:.20s}
+  body.live .hero > :nth-child(4){animation-delay:.27s}
+  body.live .hero > :nth-child(5){animation-delay:.35s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
   @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 
@@ -154,6 +171,8 @@
     transition:opacity .6s ease,visibility 0s linear .6s}
   #cover canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
   #soil{will-change:transform}
+  #ridge{pointer-events:none;transition:opacity .28s ease}
+  #cover.wiping #ridge{opacity:0}
   #dust{pointer-events:none}
 
   .cover-ui{position:absolute;inset:0;pointer-events:none;z-index:2;
@@ -171,13 +190,13 @@
   #hint::before{ /* soft shade so the words stay legible on any grain */
     content:"";position:absolute;left:50%;top:50%;z-index:-1;
     width:min(620px,94vw);height:min(300px,52vh);transform:translate(-50%,-50%);
-    background:radial-gradient(closest-side,rgba(5,4,2,.72) 0%,rgba(5,4,2,.5) 48%,rgba(5,4,2,0) 100%);
+    background:radial-gradient(closest-side,rgba(6,4,2,.88) 0%,rgba(6,4,2,.66) 46%,rgba(6,4,2,0) 100%);
   }
   #hint.hide{opacity:0;transform:translate(-50%,-46%)}
   #hint .big{font-family:"Space Grotesk",sans-serif;font-size:clamp(13px,1.6vw,17px);letter-spacing:.52em;
-    text-transform:uppercase;text-indent:.52em;color:#f0e0c6;text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 22px rgba(0,0,0,.85)}
-  #hint .ko{font-family:var(--serif);font-size:clamp(11px,1.25vw,14px);letter-spacing:.22em;color:#cbb69a;
-    margin-top:14px;text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 16px rgba(0,0,0,.8)}
+    text-transform:uppercase;text-indent:.52em;color:#fdf1dd;text-shadow:0 1px 3px rgba(0,0,0,1),0 2px 22px rgba(0,0,0,.95)}
+  #hint .ko{font-family:var(--serif);font-size:clamp(11px,1.25vw,14px);letter-spacing:.22em;color:#e3cdae;
+    margin-top:14px;text-shadow:0 1px 3px rgba(0,0,0,1),0 2px 18px rgba(0,0,0,.92)}
   #hint .ring{width:58px;height:58px;margin:0 auto 22px;border:1px solid rgba(226,207,180,.45);
     border-radius:50%;position:relative}
   #hint .ring::before{content:"";position:absolute;inset:-1px;border-radius:50%;
@@ -200,7 +219,11 @@
     text-shadow:0 1px 6px rgba(0,0,0,.8);
   }
   #status .bar{width:clamp(48px,7vw,86px);height:1px;background:rgba(226,207,180,.22);position:relative;overflow:hidden}
-  #status .bar i{position:absolute;inset:0;background:#d9b98f;transform-origin:left center;transform:scaleX(0);transition:transform .3s linear}
+  #status .bar i{position:absolute;inset:0;background:#e3bd88;transform-origin:left center;transform:scaleX(0);transition:transform .3s linear}
+  #status .pips{display:flex;align-items:center;gap:5px;margin-left:4px}
+  #status .pips i{display:block;width:clamp(9px,1.4vw,13px);height:2px;background:rgba(226,207,180,.22);
+    transition:background .35s ease,box-shadow .35s ease}
+  #status .pips i.on{background:#f0d09a;box-shadow:0 0 10px rgba(240,208,154,.75)}
 
   .reticle{position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:60;
     pointer-events:none;opacity:0;transition:opacity .3s}
@@ -282,16 +305,17 @@
 
 <div id="cover">
   <canvas id="soil" aria-hidden="true"></canvas>
+  <canvas id="ridge" aria-hidden="true"></canvas>
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="cover-ui" aria-hidden="true">
     <div class="tag"><span class="led"></span>YUORIM&nbsp;/&nbsp;SIGNAL BURIED</div>
     <div class="tag">SOIL&nbsp;LAYER&nbsp;01</div>
   </div>
-  <div id="status"><span>SOIL</span><span class="bar"><i></i></span><span id="pct">100%</span></div>
+  <div id="status"><span>SOIL</span><span class="bar"><i></i></span><span id="pct">100%</span><span class="pips" aria-hidden="true"><i></i><i></i><i></i></span></div>
   <div id="hint">
     <div class="ring" aria-hidden="true"></div>
-    <div class="big">Move to reveal</div>
-    <div class="ko">화면을 움직여 흙을 걷어내세요</div>
+    <div class="big">Sweep to reveal</div>
+    <div class="ko">화면을 두세 번 쓱 밀면 모래가 걷힙니다</div>
   </div>
   <button id="clearBtn" type="button" aria-label="흙을 한 번에 걷어내기">CLEAR SOIL</button>
 </div>
@@ -309,24 +333,27 @@
 
   var cover = document.getElementById('cover');
   var soil = document.getElementById('soil');
+  var ridgeC = document.getElementById('ridge');
   var dustC = document.getElementById('dust');
   var hintEl = document.getElementById('hint');
   var statusEl = document.getElementById('status');
   var pctEl = document.getElementById('pct');
   var barEl = statusEl ? statusEl.querySelector('.bar i') : null;
+  var pipEls = statusEl ? [].slice.call(statusEl.querySelectorAll('.pips i')) : [];
   var clearBtn = document.getElementById('clearBtn');
   var resetBtn = document.getElementById('resetBtn');
-  var reticle = document.querySelector('.reticle');
 
   var sctx = soil.getContext('2d');
+  var rctx = ridgeC.getContext('2d');
   var dctx = dustC.getContext('2d');
 
-  var W = 0, H = 0, DPR = 1, brush = 80;
+  var W = 0, H = 0, DPR = 1, brush = 90;
   var sprite = null, spriteD = 0;
   var tex = null;
   var CELL = 30, GW = 0, GH = 0, grid = null, clearedCells = 0, totalCells = 1;
   var revealed = false, dissolving = false, started = false;
-  var lastPt = null, lastCheck = 0, travel = 0;
+  var lastPt = null, lastDir = { x: 0, y: -1 }, lastCheck = 0, travel = 0, pushAcc = 0;
+  var sweeps = 0, SWIPES = 3;
   var particles = [], rafId = 0;
 
   /* ---------- reticle element (created here so markup stays clean) ---------- */
@@ -343,12 +370,17 @@
     if (barEl) barEl.style.transform = 'scaleX(' + clamp(removed,0,1).toFixed(3) + ')';
   }
 
+  function paintPips(){
+    for (var i = 0; i < pipEls.length; i++) pipEls[i].classList.toggle('on', i < sweeps);
+  }
+
   /* ---------- texture ---------- */
   var photo = new Image();
   var photoReady = false;
   function maybeRepaint(){
-    if (revealed) return;
+    if (revealed || dissolving) return;
     tex = buildTexture();
+    sandPat = null;
     if (clearedCells / totalCells < 0.02) paintSoil();
   }
   photo.onload = function(){ photoReady = true; maybeRepaint(); };
@@ -441,6 +473,18 @@
     ctx.restore();
   }
 
+  // champagne-gold flecks of mica catching the light
+  function goldGlints(x, count, maxA, size){
+    x.save();
+    x.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < count; i++){
+      var a = 0.03 + rnd() * maxA;
+      x.fillStyle = 'rgba(255,231,186,' + a.toFixed(3) + ')';
+      x.fillRect(rnd() * W, rnd() * H, size, size);
+    }
+    x.restore();
+  }
+
   function photoTexture(){
     var scale = Math.min(DPR, 1.7);
     var c = document.createElement('canvas');
@@ -473,31 +517,46 @@
     }
     cover(photo, 1.02, 1, null, false);
 
+    // warm gold grade over the neutral sand: shadow goes violet-black, light goes champagne
+    x.save();
+    x.globalCompositeOperation = 'overlay';
+    var wg = x.createLinearGradient(0, 0, W * 0.8, H);
+    wg.addColorStop(0, 'rgba(255,214,150,0.17)');
+    wg.addColorStop(0.55, 'rgba(226,178,110,0.09)');
+    wg.addColorStop(1, 'rgba(90,64,34,0.10)');
+    x.fillStyle = wg;
+    x.fillRect(0, 0, W, H);
+    x.restore();
+
     // raking light from the upper left, shadow falling to the lower right
     var lg = x.createLinearGradient(0, 0, W * 0.85, H * 1.1);
-    lg.addColorStop(0, 'rgba(255,226,188,0.10)');
-    lg.addColorStop(0.42, 'rgba(255,226,188,0.025)');
+    lg.addColorStop(0, 'rgba(255,222,166,0.13)');
+    lg.addColorStop(0.42, 'rgba(255,214,150,0.03)');
     lg.addColorStop(0.75, 'rgba(0,0,0,0.07)');
-    lg.addColorStop(1, 'rgba(0,0,0,0.17)');
+    lg.addColorStop(1, 'rgba(0,0,0,0.18)');
     x.fillStyle = lg;
     x.fillRect(0, 0, W, H);
 
-    // loose dry grains caught by the light — fine and evenly scattered
-    var grains = Math.round(area / 260);
+    // loose dry grains caught by the light — fine and evenly scattered, gold-leaning
+    var grains = Math.round(area / 240);
     for (var n = 0; n < grains; n++){
-      var a = 0.02 + rnd() * 0.10;
-      x.fillStyle = rnd() > 0.66
-        ? 'rgba(226,202,168,' + a.toFixed(3) + ')'
-        : (rnd() > 0.40 ? 'rgba(150,124,96,' + (a * 0.9).toFixed(3) + ')' : 'rgba(10,7,5,' + (a * 1.1).toFixed(3) + ')');
+      var a = 0.02 + rnd() * 0.11;
+      x.fillStyle = rnd() > 0.58
+        ? 'rgba(240,212,164,' + a.toFixed(3) + ')'
+        : (rnd() > 0.42 ? 'rgba(190,152,98,' + (a * 0.9).toFixed(3) + ')' : 'rgba(16,11,7,' + (a * 1.1).toFixed(3) + ')');
       x.fillRect(rnd() * W, rnd() * H, 1, 1);
     }
+
+    // a scatter of brighter gold glints — the "golden" read at arm's length
+    goldGlints(x, Math.round(area / 3600), 0.15, 1);
+    goldGlints(x, Math.round(area / 20000), 0.26, 1.6);
 
     fillPattern(x, getNoiseTile(), 180, 0.055, 'overlay');
 
     var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.22, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.66);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(0.62, 'rgba(0,0,0,0.10)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.40)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.42)');
     x.fillStyle = vg;
     x.fillRect(0, 0, W, H);
     return c;
@@ -513,12 +572,12 @@
     x.setTransform(scale, 0, 0, scale, 0, 0);
     var area = W * H;
 
-    // 1) base earth, lit from the upper left — fine dry sand, warm and soft
+    // 1) base earth, lit from the upper left — fine dry sand, dark with a gold cast
     var g = x.createLinearGradient(0, 0, W * 0.85, H * 1.05);
-    g.addColorStop(0, '#5f4a38');
-    g.addColorStop(0.34, '#46352a');
-    g.addColorStop(0.70, '#2c211a');
-    g.addColorStop(1, '#1a120d');
+    g.addColorStop(0, '#6a5334');
+    g.addColorStop(0.34, '#4d3b26');
+    g.addColorStop(0.70, '#332719');
+    g.addColorStop(1, '#1c150e');
     x.fillStyle = g;
     x.fillRect(0, 0, W, H);
 
@@ -528,13 +587,13 @@
     fillPattern(x, reliefTile(256, 44, 2.0), 38, 0.34, 'overlay');
     fillPattern(x, reliefTile(256, 110, 1.2), 15, 0.30, 'overlay');
 
-    // 4b) a few dry flecks of leaf litter, tiny and sparse
+    // 4b) a few dry flecks, tiny and sparse
     var fibers = Math.round(area / 22000);
     for (var fb = 0; fb < fibers; fb++){
       var fx0 = rnd() * W, fy0 = rnd() * H;
       var fl = 2 + rnd() * 5, fa = rnd() * TAU;
       x.globalAlpha = 0.05 + rnd() * 0.09;
-      x.strokeStyle = rnd() > 0.5 ? '#c8a878' : '#6b563c';
+      x.strokeStyle = rnd() > 0.5 ? '#d6b273' : '#6f5939';
       x.lineWidth = 0.5 + rnd() * 0.4;
       x.beginPath();
       x.moveTo(fx0, fy0);
@@ -546,14 +605,15 @@
     x.globalAlpha = 1;
 
     // 5) fine grit, dense and small
-    var grains = Math.round(area / 90);
+    var grains = Math.round(area / 88);
     for (var n = 0; n < grains; n++){
-      var a = 0.04 + rnd() * 0.20;
-      x.fillStyle = rnd() > 0.62
-        ? 'rgba(220,192,152,' + a.toFixed(3) + ')'
-        : (rnd() > 0.42 ? 'rgba(158,130,100,' + a.toFixed(3) + ')' : 'rgba(14,10,7,' + (a * 1.1).toFixed(3) + ')');
+      var a = 0.04 + rnd() * 0.22;
+      x.fillStyle = rnd() > 0.58
+        ? 'rgba(238,208,158,' + a.toFixed(3) + ')'
+        : (rnd() > 0.40 ? 'rgba(178,140,92,' + a.toFixed(3) + ')' : 'rgba(16,11,7,' + (a * 1.1).toFixed(3) + ')');
       x.fillRect(rnd() * W, rnd() * H, 1, 1);
     }
+    goldGlints(x, Math.round(area / 4200), 0.13, 1);
 
     // 6) no stones: only a handful of slightly darker grains where sand packs
     var packs = Math.round(area / 90000);
@@ -573,7 +633,7 @@
     var vg = x.createRadialGradient(W * 0.46, H * 0.4, Math.min(W, H) * 0.22, W * 0.5, H * 0.5, Math.hypot(W, H) * 0.64);
     vg.addColorStop(0, 'rgba(0,0,0,0)');
     vg.addColorStop(0.66, 'rgba(0,0,0,0.10)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.38)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.40)');
     x.fillStyle = vg;
     x.fillRect(0, 0, W, H);
 
@@ -583,6 +643,7 @@
   function paintSoil(){
     sctx.save();
     sctx.globalCompositeOperation = 'source-over';
+    sctx.globalAlpha = 1;
     sctx.clearRect(0, 0, W, H);
     if (tex) sctx.drawImage(tex, 0, 0, W, H);
     // device-pixel grit so the surface stays sharp on retina screens
@@ -606,14 +667,14 @@
   }
 
   function markCells(cx, cy){
-    var r = brush * 0.94, r2 = r * r;
-    var i0 = Math.max(0, ((cx - r) / CELL) | 0), i1 = Math.min(GW - 1, ((cx + r) / CELL) | 0);
-    var j0 = Math.max(0, ((cy - r) / CELL) | 0), j1 = Math.min(GH - 1, ((cy + r) / CELL) | 0);
+    var rx = brush * 0.94 * WIDEN, ry = brush * 0.94;
+    var i0 = Math.max(0, ((cx - rx) / CELL) | 0), i1 = Math.min(GW - 1, ((cx + rx) / CELL) | 0);
+    var j0 = Math.max(0, ((cy - ry) / CELL) | 0), j1 = Math.min(GH - 1, ((cy + ry) / CELL) | 0);
     for (var j = j0; j <= j1; j++){
-      var yy = j * CELL + CELL * 0.5, dy = yy - cy;
+      var yy = j * CELL + CELL * 0.5, dy = (yy - cy) / ry;
       for (var i = i0; i <= i1; i++){
-        var xx = i * CELL + CELL * 0.5, dx = xx - cx;
-        if (dx * dx + dy * dy <= r2){
+        var xx = i * CELL + CELL * 0.5, dx = (xx - cx) / rx;
+        if (dx * dx + dy * dy <= 1){
           var k = j * GW + i;
           if (!grid[k]){ grid[k] = 1; clearedCells++; }
         }
@@ -629,13 +690,12 @@
     c.width = c.height = Math.round(d * s2);
     var b = c.getContext('2d');
     b.setTransform(s2, 0, 0, s2, 0, 0);
-    // dry sand gives way softly: the core is solid, the rim feathers out
+    // dry sand comes away cleanly, with a ragged rim instead of a soft halo
     var g = b.createRadialGradient(brush, brush, brush * 0.05, brush, brush, brush);
     g.addColorStop(0, 'rgba(0,0,0,1)');
-    g.addColorStop(0.38, 'rgba(0,0,0,1)');
-    g.addColorStop(0.60, 'rgba(0,0,0,0.86)');
-    g.addColorStop(0.78, 'rgba(0,0,0,0.52)');
-    g.addColorStop(0.91, 'rgba(0,0,0,0.18)');
+    g.addColorStop(0.86, 'rgba(0,0,0,1)');
+    g.addColorStop(0.93, 'rgba(0,0,0,0.82)');
+    g.addColorStop(0.97, 'rgba(0,0,0,0.34)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     b.fillStyle = g;
     b.fillRect(0, 0, d, d);
@@ -643,17 +703,139 @@
     spriteD = d;
   }
 
-  function stamp(x, y){
+  /* ---------- the sand that gets pushed aside ---------- */
+  // one soft clump of real sand grain, long axis along the stroke, warm-lit
+  var WIDEN = 1.4;   // the hand is a little wider than it is long: a broad swath
+  var sandPat = null;
+
+  function roundBar(ctx, x, y, w, h, r){
+    r = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function getSandPattern(){
+    if (sandPat || !tex) return sandPat;
+    sandPat = rctx.createPattern(tex, 'repeat');
+    if (sandPat && sandPat.setTransform && window.DOMMatrix){
+      try { sandPat.setTransform(new DOMMatrix([W / tex.width, 0, 0, W / tex.width, 0, 0])); } catch (e) {}
+    }
+    return sandPat;
+  }
+
+  /* Sand shoved aside: a raised lip of the same sand on both sides of the swath,
+     lit from above, with the shadow it casts on the untouched sand beyond it. */
+  function depositPush(x, y, ang){
+    var pat = getSandPattern();
+    if (!pat) return;
+    var len = brush * 1.5;
+    var thick = brush * 0.26;
+    var inner = brush * 1.08;
+    var ux = Math.cos(ang), uy = Math.sin(ang);
+    var px = -uy, py = ux;
+    var half = len / 2;
+    var lift = thick * 1.6;
+
+    for (var k = -1; k <= 1; k += 2){
+      var nx = px * k, ny = py * k;
+      var ax = x + nx * inner, ay = y + ny * inner;                  // inner edge (furrow side)
+      var bx = x + nx * (inner + thick), by = y + ny * (inner + thick); // outer edge
+      var upFirst = ay <= by;
+
+      // shadow beyond the lip, darkening the sand it falls on
+      rctx.save();
+      rctx.translate(x, y);
+      rctx.rotate(ang);
+      var s0 = (k < 0 ? -inner - thick : inner + thick);   // outer edge
+      var s1 = s0 + k * brush * 0.26;
+      var sg = rctx.createLinearGradient(0, s0, 0, s1);
+      sg.addColorStop(0, 'rgba(24,17,11,0.30)');
+      sg.addColorStop(0.45, 'rgba(24,17,11,0.15)');
+      sg.addColorStop(1, 'rgba(24,17,11,0)');
+      rctx.globalCompositeOperation = 'source-over';
+      rctx.globalAlpha = 1;
+      rctx.fillStyle = sg;
+      rctx.fillRect(-half - thick, Math.min(s0, s1), len + thick * 2, Math.abs(s1 - s0));
+      rctx.restore();
+
+      // the lip itself
+      rctx.save();
+      rctx.translate(x, y);
+      rctx.rotate(ang);
+      var y0 = (k < 0 ? -inner - thick : inner);
+      roundBar(rctx, -half, y0, len, thick, thick * 0.42);
+      rctx.clip();
+      rctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var bb = half + inner + thick + brush * 0.12;
+      var bx0 = x - bb, by0 = y - bb, bw = bb * 2, bh = bb * 2;
+      rctx.globalCompositeOperation = 'source-over';
+      rctx.globalAlpha = 0.86;
+      rctx.fillStyle = pat;
+      rctx.fillRect(bx0, by0, bw, bh);
+      // loose grains: erode the fill with the grain tile so the edges stay ragged
+      rctx.globalCompositeOperation = 'destination-out';
+      rctx.globalAlpha = 0.30;
+      rctx.fillStyle = rctx.createPattern(getNoiseTile(), 'repeat');
+      rctx.fillRect(bx0, by0, bw, bh);
+      // lit on the upturned side, shaded where it rolls into the furrow
+      var gx0 = upFirst ? ax : bx, gy0 = upFirst ? ay : by;
+      var gx1 = upFirst ? bx : ax, gy1 = upFirst ? by : ay;
+      // sand lifted onto the crest catches the light
+      var hg = rctx.createLinearGradient(gx0, gy0, gx1, gy1);
+      hg.addColorStop(0, 'rgba(255,226,176,0.26)');
+      hg.addColorStop(0.55, 'rgba(255,214,160,0.09)');
+      hg.addColorStop(1, 'rgba(255,200,140,0)');
+      rctx.globalCompositeOperation = 'lighter';
+      rctx.globalAlpha = 1;
+      rctx.fillStyle = hg;
+      rctx.fillRect(bx0, by0, bw, bh);
+      // ... and rolls into shadow where it meets the furrow
+      var lg = rctx.createLinearGradient(gx0, gy0, gx1, gy1);
+      lg.addColorStop(0, 'rgba(255,250,235,1)');
+      lg.addColorStop(0.45, 'rgba(238,222,196,1)');
+      lg.addColorStop(0.78, 'rgba(160,132,96,1)');
+      lg.addColorStop(1, 'rgba(104,80,56,1)');
+      rctx.globalCompositeOperation = 'multiply';
+      rctx.globalAlpha = 0.34;
+      rctx.fillStyle = lg;
+      rctx.fillRect(bx0, by0, bw, bh);
+      rctx.restore();
+    }
+    rctx.globalAlpha = 1;
+    rctx.globalCompositeOperation = 'source-over';
+  }
+
+  function stamp(x, y, ang){
     if (!sprite) buildBrush();
     sctx.save();
     sctx.globalCompositeOperation = 'destination-out';
-    sctx.drawImage(sprite, x - spriteD / 2, y - spriteD / 2, spriteD, spriteD);
-    // fine grains trickling off the rim so the edge never reads as a clean circle
-    for (var i = 0; i < 5; i++){
-      var ang = rnd() * TAU, rr = brush * (0.54 + rnd() * 0.34);
-      var nr = brush * (0.18 + rnd() * 0.30);
-      sctx.globalAlpha = 0.5 + rnd() * 0.5;
-      sctx.drawImage(sprite, x + Math.cos(ang) * rr - nr / 2, y + Math.sin(ang) * rr - nr / 2, nr, nr);
+    if (ang === undefined){
+      sctx.drawImage(sprite, x - spriteD / 2, y - spriteD / 2, spriteD, spriteD);
+    } else {
+      // a broad swath across the direction of the stroke, like a hand pushing sand
+      sctx.translate(x, y);
+      sctx.rotate(ang);
+      sctx.scale(1, WIDEN);
+      sctx.drawImage(sprite, -spriteD / 2, -spriteD / 2, spriteD, spriteD);
+      sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    // fine grains trickling off the rim so the edge never reads as a clean line
+    for (var i = 0; i < 7; i++){
+      var a = rnd() * TAU, rr = brush * (0.62 + rnd() * 0.40);
+      var nr = brush * (0.12 + rnd() * 0.26);
+      var tx = x + Math.cos(a) * rr;
+      var ty = (ang === undefined) ? y + Math.sin(a) * rr : y + Math.sin(a) * rr * WIDEN;
+      sctx.globalAlpha = 0.45 + rnd() * 0.5;
+      sctx.drawImage(sprite, tx - nr / 2, ty - nr / 2, nr, nr);
     }
     sctx.globalAlpha = 1;
     sctx.restore();
@@ -663,34 +845,52 @@
   function segment(a, b){
     var dx = b.x - a.x, dy = b.y - a.y;
     var dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist > 1){
+      var m = 1 / dist;
+      lastDir.x = dx * m; lastDir.y = dy * m;
+    }
+    var ang = (dist > 1) ? Math.atan2(dy, dx) : undefined;
     var step = Math.max(4, brush * 0.17);
     var n = Math.max(1, Math.ceil(dist / step));
     for (var i = 1; i <= n; i++){
       var t = i / n;
-      stamp(a.x + dx * t, a.y + dy * t);
-      if (i % 2 === 0) spawnDust(a.x + dx * t, a.y + dy * t, dx, dy, 1);
+      var sx = a.x + dx * t, sy = a.y + dy * t;
+      stamp(sx, sy, ang);
+      if (ang !== undefined){
+        pushAcc += dist / n;
+        while (pushAcc >= brush * 0.42){
+          pushAcc -= brush * 0.42;
+          depositPush(sx, sy, ang);
+        }
+      }
+      if (i % 2 === 0) spawnDust(sx, sy, dx, dy, 2);
     }
+    trackStroke(dist, ang);
   }
 
   /* ---------- dust ---------- */
   function spawnDust(x, y, dx, dy, n){
     if (reduce) return;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    var ux = len > 0.001 ? dx / len : 0, uy = len > 0.001 ? dy / len : -1;
+    var px = -uy, py = ux;
     for (var i = 0; i < n; i++){
-      var ang = rnd() * TAU, sp = 0.3 + rnd() * 2.2;
+      var side = rnd() < 0.5 ? -1 : 1;
+      var push = 0.55 + rnd() * 1.9;        // flung out along the sides of the stroke
       var tone = rnd();
       particles.push({
-        x: x + (rnd() - 0.5) * brush * 1.3,
-        y: y + (rnd() - 0.5) * brush * 1.3,
-        vx: dx * 0.018 + Math.cos(ang) * sp,
-        vy: dy * 0.018 + Math.sin(ang) * sp - 0.45,
+        x: x + px * side * brush * (0.25 + rnd() * 0.45) + (rnd() - 0.5) * brush * 0.5,
+        y: y + py * side * brush * (0.25 + rnd() * 0.45) + (rnd() - 0.5) * brush * 0.5,
+        vx: px * side * push + ux * (0.25 + rnd() * 0.5) + (rnd() - 0.5) * 0.7,
+        vy: py * side * push + uy * (0.25 + rnd() * 0.5) + (rnd() - 0.5) * 0.7 - 0.55,
         r: 0.35 + rnd() * 1.5,
-        g: 0.014 + rnd() * 0.042,
-        life: 26 + rnd() * 58,
-        max: 84,
-        col: tone > 0.62 ? '204,178,142' : (tone > 0.28 ? '146,120,92' : '74,58,44')
+        g: 0.016 + rnd() * 0.044,
+        life: 24 + rnd() * 54,
+        max: 78,
+        col: tone > 0.58 ? '232,200,148' : (tone > 0.26 ? '158,124,80' : '74,56,38')
       });
     }
-    if (particles.length > 340) particles.splice(0, particles.length - 340);
+    if (particles.length > 360) particles.splice(0, particles.length - 360);
     kick();
   }
 
@@ -703,49 +903,109 @@
       var p = particles[i];
       p.vy += p.g;
       p.x += p.vx; p.y += p.vy;
-      p.vx *= 0.988; p.vy *= 0.988;
+      p.vx *= 0.986; p.vy *= 0.986;
       p.life--;
       if (p.life <= 0 || p.y > H + 40){ particles.splice(i, 1); continue; }
-      var a = Math.min(1, (p.life / p.max) * 1.7) * 0.68;
+      var a = Math.min(1, (p.life / p.max) * 1.7) * 0.66;
       dctx.fillStyle = 'rgba(' + p.col + ',' + a.toFixed(3) + ')';
       dctx.beginPath(); dctx.arc(p.x, p.y, p.r, 0, TAU); dctx.fill();
     }
     if (particles.length) rafId = requestAnimationFrame(frame);
   }
 
-  /* ---------- reveal ---------- */
-  function checkCoverage(now){
-    if (now - lastCheck < 150) return;
-    lastCheck = now;
-    var p = clearedCells / totalCells;
-    setCoverage(p);
-    if (p >= 0.68 && !dissolving && !revealed) dissolve();
+  /* ---------- sweeps: three strokes and the sand is gone ---------- */
+  function sweepNeed(){ return Math.min(W, H) * 0.26; }
+
+  var strokeLen = 0, strokeDone = false, strokeDir = { x: 0, y: 0 }, strokeT = 0;
+
+  function endStroke(){
+    strokeLen = 0;
+    strokeDone = false;
+    strokeDir.x = 0; strokeDir.y = 0;
   }
 
+  function trackStroke(dist, ang){
+    if (revealed || dissolving || ang === undefined) return;
+    // a sharp reversal is a new stroke, and so is a pause between strokes
+    var nx = Math.cos(ang), ny = Math.sin(ang);
+    var d = nx * strokeDir.x + ny * strokeDir.y;
+    if (strokeLen > brush * 0.5 && d < -0.35) endStroke();
+    strokeDir.x = nx; strokeDir.y = ny;
+    strokeLen += dist;
+    clearTimeout(strokeT);
+    strokeT = setTimeout(endStroke, 240);
+    if (!strokeDone && strokeLen >= sweepNeed()){
+      strokeDone = true;
+      sweeps++;
+      paintPips();
+      if (sweeps >= SWIPES){ sweeps = SWIPES; dissolve(); }
+    }
+  }
+
+  function checkCoverage(now){
+    if (now - lastCheck < 120) return;
+    lastCheck = now;
+    setCoverage(clearedCells / totalCells);
+  }
+
+  /* ---------- reveal: the rest of the sand is shoved off in the stroke direction ---------- */
   function dissolve(){
     if (dissolving || revealed || !tex) return;
     dissolving = true;
+    if (hintEl) hintEl.classList.add('hide');
+    // the card is already rising behind the sand as it goes
+    document.documentElement.classList.remove('covered');
+    document.body.classList.add('live');
+
+    // the pushed lips melt back into the sand as the whole cover blows away
+    cover.classList.add('wiping');
+    clearTimeout(dissolve._rt);
+    dissolve._rt = setTimeout(function(){
+      if (!revealed) rctx.clearRect(0, 0, W, H);
+    }, 320);
+
     var ox = lastPt ? lastPt.x : W / 2;
     var oy = lastPt ? lastPt.y : H / 2;
-    var R0 = brush * 0.9;
-    var R1 = Math.hypot(Math.max(ox, W - ox), Math.max(oy, H - oy)) + 90;
-    var dur = reduce ? 260 : 880;
+    var ux = lastDir.x, uy = lastDir.y;
+    var m = Math.sqrt(ux * ux + uy * uy);
+    if (m < 1e-3){ ux = 0; uy = -1; m = 1; }
+    ux /= m; uy /= m;
+    var ang = Math.atan2(uy, ux);
+    var reach = Math.hypot(W, H);
+    var BIG = reach * 1.5;
+    var dur = reduce ? 300 : 780;
     var t0 = performance.now();
-    if (!reduce) spawnDust(ox, oy, 0, 0, 26);
+    var lastFront = -reach;
+    if (!reduce) spawnDust(ox, oy, ux * 40, uy * 40, 18);
 
     function step(now){
       var t = clamp((now - t0) / dur, 0, 1);
-      var e = 1 - Math.pow(1 - t, 2.1);
-      var r = R0 + (R1 - R0) * e;
+      var e = 1 - Math.pow(1 - t, 2.5);
+      var front = -reach * 0.3 + reach * 1.65 * e;
+
       sctx.save();
+      sctx.translate(ox, oy);
+      sctx.rotate(ang);
       sctx.globalCompositeOperation = 'destination-out';
-      var g = sctx.createRadialGradient(ox, oy, r * 0.42, ox, oy, r);
+      sctx.globalAlpha = 1;
+      var g = sctx.createLinearGradient(front - reach * 0.16, 0, front + reach * 0.05, 0);
       g.addColorStop(0, 'rgba(0,0,0,1)');
-      g.addColorStop(0.82, 'rgba(0,0,0,1)');
-      g.addColorStop(1, 'rgba(0,0,0,0.35)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
       sctx.fillStyle = g;
-      sctx.beginPath(); sctx.arc(ox, oy, r, 0, TAU); sctx.fill();
+      sctx.fillRect(front - BIG, -BIG, BIG, BIG * 2);
       sctx.restore();
+
+      if (!reduce && front > lastFront){
+        // grains lifted off the moving edge of the sand
+        for (var k = 0; k < 3; k++){
+          var along = (rnd() - 0.5) * reach * 1.2;
+          var gx = ox + Math.cos(ang) * front - Math.sin(ang) * along;
+          var gy = oy + Math.sin(ang) * front + Math.cos(ang) * along;
+          spawnDust(gx, gy, Math.cos(ang) * 26, Math.sin(ang) * 26, 1);
+        }
+        lastFront = front;
+      }
+
       setCoverage(Math.max(clearedCells / totalCells, e));
       if (t < 1) requestAnimationFrame(step);
       else finishReveal();
@@ -761,6 +1021,7 @@
     cover.setAttribute('aria-hidden', 'true');
     document.documentElement.classList.remove('covered');
     document.body.classList.add('live');
+    paintPips();
     if (barEl) barEl.style.transform = 'scaleX(1)';
     if (pctEl) pctEl.textContent = '0%';
     finishReveal._t = setTimeout(function(){
@@ -768,6 +1029,7 @@
       if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
       dctx.clearRect(0, 0, W, H);
       sctx.clearRect(0, 0, W, H);
+      rctx.clearRect(0, 0, W, H);
     }, 1400);
   }
 
@@ -778,18 +1040,25 @@
     started = false;
     lastPt = null;
     travel = 0;
+    pushAcc = 0;
+    endStroke();
+    sweeps = 0;
+    lastDir.x = 0; lastDir.y = -1;
     particles.length = 0;
     if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
     dctx.clearRect(0, 0, W, H);
+    rctx.clearRect(0, 0, W, H);
     tex = buildTexture();
+    sandPat = null;
     paintSoil();
     resetGrid();
+    paintPips();
     cover.classList.remove('revealed');
+    cover.classList.remove('wiping');
     cover.removeAttribute('aria-hidden');
     document.documentElement.classList.add('covered');
     document.body.classList.remove('live');
     if (hintEl) hintEl.classList.remove('hide');
-    spawnDust(W * 0.5, H * 0.5, 0, 0, 34);
   }
 
   /* ---------- input ---------- */
@@ -809,8 +1078,19 @@
       if (hintEl) hintEl.classList.add('hide');
     }
     if (!started){ lastPt = p; return; }
-    if (lastPt) segment(lastPt, p);
-    else { stamp(p.x, p.y); spawnDust(p.x, p.y, 0, -1, 5); }
+    if (lastPt){
+      var jump = Math.hypot(p.x - lastPt.x, p.y - lastPt.y);
+      if (jump > Math.max(320, brush * 2.6)){
+        // the pointer teleported (entered the frame, tab switch): no trail for it
+        stamp(p.x, p.y);
+        lastPt = p;
+        return;
+      }
+      segment(lastPt, p);
+    } else {
+      stamp(p.x, p.y);
+      spawnDust(p.x, p.y, 0, -1, 5);
+    }
     lastPt = p;
     checkCoverage(performance.now());
   }
@@ -818,11 +1098,12 @@
   function onDown(e){
     if (revealed || dissolving) return;
     travel = 99;
+    endStroke();
     if (!started){ started = true; if (hintEl) hintEl.classList.add('hide'); }
     var p = pt(e);
     lastPt = p;
     stamp(p.x, p.y);
-    spawnDust(p.x, p.y, 0, -1, 7);
+    spawnDust(p.x, p.y, 0, -1, 6);
     checkCoverage(performance.now());
   }
 
@@ -831,6 +1112,7 @@
   cover.addEventListener('pointerup', function(){ /* keep the trail continuous */ }, { passive: true });
   cover.addEventListener('pointerleave', function(){
     lastPt = null;
+    endStroke();
     ret.classList.remove('on');
   }, { passive: true });
 
@@ -867,18 +1149,25 @@
     var h = Math.max(1, Math.round(window.innerHeight));
     W = w; H = h;
     DPR = Math.min(window.devicePixelRatio || 1, 2);
-    [soil, dustC].forEach(function(c){
+    [soil, ridgeC, dustC].forEach(function(c){
       c.width = Math.round(W * DPR);
       c.height = Math.round(H * DPR);
       c.style.width = W + 'px';
       c.style.height = H + 'px';
     });
     sctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    rctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    brush = clamp(Math.min(W, H) * 0.115, 40, 96);
+    // a wide hand: two or three strokes cover the screen
+    brush = clamp(Math.min(W, H) * 0.34, 104, 190);
     buildBrush();
     tex = buildTexture();
+    sandPat = null;
+    var rd = Math.round(brush * 0.42);
+    ret.style.width = ret.style.height = rd + 'px';
+    ret.style.margin = (-rd / 2) + 'px 0 0 ' + (-rd / 2) + 'px';
     resetGrid();
+    rctx.clearRect(0, 0, W, H);
     if (!revealed) paintSoil();
   }
 
@@ -893,6 +1182,6 @@
 
   layout();
 })();
-</script>
+</script></script>
 </body>
 </html>
