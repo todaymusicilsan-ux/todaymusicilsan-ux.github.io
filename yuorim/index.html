@@ -121,7 +121,7 @@
   .tagline{
     position:relative;margin:clamp(6px,1.3vh,16px) 0 0;font-family:var(--serif);font-weight:600;
     font-size:clamp(20px,2.35vw,34px);line-height:1.42;letter-spacing:-.01em;color:#f4eef8;
-    text-wrap:balance;max-width:14ch;
+    text-wrap:balance;max-width:13ch;word-break:keep-all;
   }
   .tagline .hl{color:#fff;
     background:linear-gradient(180deg,transparent 62%,rgba(194,24,60,.42) 62%,rgba(194,24,60,.42) 92%,transparent 92%);
@@ -137,14 +137,14 @@
     animation:blink 1.15s steps(2,start) infinite;transform:translateY(1px)}
 
   /* ---------- deck: cutout + player ---------- */
-  .deck{grid-area:deck;position:relative;z-index:4;display:flex;align-items:flex-end;justify-content:flex-end;
+  .deck{grid-area:deck;position:relative;z-index:4;display:flex;align-items:flex-end;justify-content:center;
     min-height:0;min-width:0}
-  .subject{position:relative;flex:0 0 auto;height:100%;width:clamp(148px,21vw,286px);margin:0;
+  .subject{position:relative;flex:1 1 0;min-width:0;max-width:clamp(190px,25vw,480px);height:100%;margin:0;
     display:flex;align-items:flex-end;justify-content:center}
   .subject::before{ /* violet rim light behind the figure */
-    content:"";position:absolute;left:50%;bottom:6%;width:118%;height:74%;transform:translateX(-50%);
-    background:radial-gradient(closest-side,rgba(124,58,237,.42),rgba(124,58,237,.10) 58%,transparent 74%);
-    filter:blur(12px);z-index:0;pointer-events:none;
+    content:"";position:absolute;left:50%;bottom:20%;width:92%;height:56%;transform:translateX(-50%);
+    background:radial-gradient(closest-side,rgba(124,58,237,.46),rgba(124,58,237,.12) 54%,transparent 72%);
+    filter:blur(16px);z-index:0;pointer-events:none;
   }
   .subject img{
     position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;
@@ -170,7 +170,7 @@
   .player{
     --tape:#2b2438;
     position:relative;z-index:3;flex:0 0 auto;
-    width:clamp(286px,31.5vw,452px);margin-left:clamp(-42px,-2.3vw,-12px);margin-bottom:clamp(0px,.6vh,8px);
+    width:clamp(286px,29.5vw,470px);margin-left:clamp(-54px,-2.8vw,-14px);margin-bottom:clamp(0px,.6vh,8px);
     padding:clamp(9px,1vw,15px) clamp(9px,1vw,15px) clamp(8px,.9vw,12px);
     border-radius:18px;
     background:
@@ -213,9 +213,9 @@
   .p-tape .p-label{position:absolute;left:0;right:0;top:0;height:38%;
     display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 9px;
     background:var(--tape);transition:background .45s ease;box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
-  .p-label b{font-size:clamp(7.4px,.78vw,9.6px);letter-spacing:.16em;color:rgba(8,6,12,.92);
+  .p-label b{font-size:clamp(7.4px,.78vw,9.6px);letter-spacing:.16em;color:var(--ink,#e6e0f0);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-  .p-label span{font-size:clamp(6.4px,.66vw,8px);letter-spacing:.1em;color:rgba(8,6,12,.55);
+  .p-label span{font-size:clamp(6.4px,.66vw,8px);letter-spacing:.1em;color:var(--ink,#e6e0f0);opacity:.62;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .p-reels{position:absolute;left:0;right:0;top:38%;bottom:14%;display:flex;align-items:center;
     justify-content:space-between;padding:0 15%}
@@ -239,8 +239,10 @@
   @keyframes reelSpin{to{transform:rotate(360deg)}}
   .p-ridge{position:absolute;left:36%;right:36%;top:50%;height:3px;transform:translateY(-50%);
     background:linear-gradient(90deg,transparent,rgba(212,212,216,.22),transparent);border-radius:2px}
-  .p-tmeta{position:absolute;left:0;right:0;bottom:0;height:14%;display:flex;align-items:center;
-    justify-content:space-between;padding:0 9px;font-size:clamp(6px,.62vw,7.6px);letter-spacing:.18em;color:#6d6683}
+  .p-tmeta{position:absolute;left:0;right:0;bottom:0;height:17%;display:flex;align-items:center;
+    justify-content:space-between;gap:6px;padding:0 9px;font-size:clamp(6px,.62vw,7.6px);letter-spacing:.18em;color:#6d6683}
+  .p-ctr{font-family:var(--pixel);font-size:clamp(10px,1.05vw,13px);letter-spacing:.08em;color:var(--lcd);
+    text-shadow:0 0 8px rgba(168,255,198,.5)}
   .p-glass{position:absolute;inset:0;pointer-events:none;border-radius:6px;
     background:
       linear-gradient(104deg,rgba(255,255,255,.14) 0 18%,rgba(255,255,255,.03) 26%,transparent 42%),
@@ -252,12 +254,6 @@
     transition:opacity .4s}
   .player.is-playing .p-tape::after{opacity:1;animation:deckSweep 3.6s linear infinite}
   @keyframes deckSweep{from{transform:translateY(-60%)}to{transform:translateY(60%)}}
-
-  .p-counter{position:absolute;right:8px;bottom:7px;z-index:4;display:flex;align-items:center;gap:5px;
-    padding:2px 6px;border-radius:3px;background:rgba(6,4,10,.86);border:1px solid rgba(255,255,255,.08);
-    font-family:var(--pixel);font-size:clamp(11px,1.15vw,15px);letter-spacing:.08em;color:var(--lcd);
-    text-shadow:0 0 8px rgba(168,255,198,.55)}
-  .p-counter i{font-style:normal;font-family:var(--mono);font-size:6px;letter-spacing:.14em;color:#5f5973}
 
   .p-screen{margin-top:clamp(5px,.7vh,8px);border-radius:7px;padding:6px 9px;
     background:linear-gradient(180deg,#0a1410,#060d09);
@@ -336,11 +332,20 @@
     box-shadow:0 16px 30px rgba(0,0,0,.7),0 0 34px -8px var(--c2),inset 0 1px 0 rgba(255,255,255,.4)}
   .tape .lbl{position:absolute;left:7%;right:7%;top:9%;height:38%;border-radius:2px;
     background:var(--c2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.35);
-    display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 7%;overflow:hidden}
+    display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 7%;overflow:hidden;
+    color:var(--ink,#0b0910)}
   .tape .lbl b{font-family:var(--mono);font-weight:700;font-size:clamp(6.6px,.7vw,9px);letter-spacing:.08em;
-    color:#0b0910;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tape .lbl i{font-style:normal;font-size:clamp(6px,.6vw,7.6px);letter-spacing:.02em;color:rgba(9,7,14,.6);
+    color:var(--ink,#0b0910);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tape .lbl i{font-style:normal;font-size:clamp(6px,.6vw,7.6px);letter-spacing:.02em;color:var(--ink,#0b0910);opacity:.62;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tape::before{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;z-index:1;
+    background:
+      radial-gradient(circle 2.4px at 7px 7px,rgba(255,255,255,.5) 0 1.5px,transparent 2px),
+      radial-gradient(circle 2.4px at calc(100% - 7px) 7px,rgba(255,255,255,.5) 0 1.5px,transparent 2px),
+      radial-gradient(circle 2.4px at 7px calc(100% - 7px),rgba(255,255,255,.42) 0 1.5px,transparent 2px),
+      radial-gradient(circle 2.4px at calc(100% - 7px) calc(100% - 7px),rgba(255,255,255,.42) 0 1.5px,transparent 2px),
+      linear-gradient(118deg,rgba(255,255,255,.18) 0 24%,rgba(255,255,255,0) 44%);
+    mix-blend-mode:screen;opacity:.9}
   .tape .win2{position:absolute;left:26%;right:26%;bottom:20%;height:30%;border-radius:2px;
     background:linear-gradient(180deg,#1a1422,#0a0710);box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,255,255,.08);
     display:flex;align-items:center;justify-content:space-around;padding:0 5%}
@@ -482,7 +487,7 @@
     .en{font-size:8.6px;letter-spacing:.12em;margin-top:6px;gap:7px}
     .statusline{display:none}
     .deck{justify-content:center;align-items:flex-end;gap:0;padding-top:4px}
-    .subject{width:clamp(104px,32vw,180px);height:100%}
+    .subject{flex:0 0 auto;width:clamp(104px,32vw,180px);max-width:none;height:100%}
     .subject figcaption{font-size:6.4px;letter-spacing:.14em;bottom:-2px}
     .subject .bracket{display:none}
     .player{width:clamp(186px,58vw,300px);margin-left:clamp(-26px,-6vw,-8px);margin-bottom:0;
@@ -586,10 +591,9 @@
             <span class="p-ridge" aria-hidden="true"></span>
             <div class="reel r" id="reelR"><i></i><i></i><i></i></div>
           </div>
-          <div class="p-tmeta"><span id="twSide">SIDE A</span><span id="twNo">— —</span></div>
+          <div class="p-tmeta"><span id="twSide">SIDE A</span><span class="p-ctr" id="counter">0000</span><span id="twNo">— —</span></div>
           <div class="p-glass" aria-hidden="true"></div>
         </div>
-        <div class="p-counter"><span id="counter">0000</span><i>CNT</i></div>
       </div>
       <div class="p-screen">
         <div class="p-row">
@@ -1471,7 +1475,7 @@
   var TRACKS = [
     {
       no: "01", side: "A", title: "NEON ORACLE", ko: "네온 오라클",
-      c: "#ff2f92", c2: "#c6ff3d",
+      c: "#ff2f92", c2: "#c6ff3d", ink: "#10130a",
       url: null,                       /* ← 실제 mp3 주소를 여기에 넣으면 그 파일이 재생됩니다 */
       demo: {
         bpm: 104, bars: 8, swing: 0.10, padCut: 1600,
@@ -1491,7 +1495,7 @@
     },
     {
       no: "02", side: "A", title: "GLASS SMILE", ko: "유리 미소",
-      c: "#2ee6ff", c2: "#07131a",
+      c: "#2ee6ff", c2: "#07131a", ink: "#9df3ff",
       url: null,
       demo: {
         bpm: 92, bars: 8, swing: 0.16, padCut: 1200,
@@ -1511,7 +1515,7 @@
     },
     {
       no: "03", side: "B", title: "KILLER LULLABY", ko: "살인자의 자장가",
-      c: "#ffb03a", c2: "#3a0f4d",
+      c: "#ffb03a", c2: "#3a0f4d", ink: "#ffd9a2",
       url: null,
       demo: {
         bpm: 76, bars: 8, swing: 0, padCut: 900,
@@ -1532,7 +1536,7 @@
     },
     {
       no: "04", side: "B", title: "AFTERIMAGE", ko: "잔상",
-      c: "#c6ff3d", c2: "#c2183c",
+      c: "#c6ff3d", c2: "#c2183c", ink: "#fff0dc",
       url: null,
       demo: {
         bpm: 118, bars: 8, swing: 0.04, padCut: 2000,
@@ -1995,6 +1999,7 @@
     stopped = false;
     elapsedBase = 0; stepIndex = 0;
     playerEl.style.setProperty("--tape", t.c);
+    playerEl.style.setProperty("--ink", t.ink || "#e6e0f0");
     twTitle.textContent = t.no + " · " + t.title;
     twKo.textContent = t.ko + " — SIDE " + t.side;
     twSide.textContent = "SIDE " + t.side;
@@ -2110,7 +2115,7 @@
     for (var i = 0; i < TRACKS.length; i++) {
       var t = TRACKS[i];
       html += '<li><button class="tape" type="button" data-i="' + i + '" ' +
-        'style="--c:' + t.c + ';--c2:' + t.c2 + '" ' +
+        'style="--c:' + t.c + ';--c2:' + t.c2 + ';--ink:' + (t.ink || '#0b0910') + '" ' +
         'aria-label="' + t.no + ' ' + t.title + ' 테이프를 플레이어에 장착">' +
         '<span class="lbl"><b>' + t.title + '</b><i>' + t.ko + '</i></span>' +
         '<span class="win2" aria-hidden="true"><u></u><u></u></span>' +
