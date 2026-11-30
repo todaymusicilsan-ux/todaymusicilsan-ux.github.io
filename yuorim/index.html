@@ -177,7 +177,7 @@
     width:clamp(268px,26.6vw,442px);margin-left:clamp(-46px,-2.4vw,-10px);margin-bottom:clamp(0px,.4vh,5px);
   }
   .deckbox{position:relative;width:100%;aspect-ratio:1418/792;container-type:inline-size;
-    filter:drop-shadow(0 26px 34px rgba(0,0,0,.72))}
+    filter:drop-shadow(-14px 6px 22px rgba(0,0,0,.85)) drop-shadow(0 26px 30px rgba(0,0,0,.6))}
   .deck-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
     -webkit-user-select:none;user-select:none}
   .deckbox::after{ /* contact shadow under the machine */
@@ -188,16 +188,17 @@
   /* the bay where the cassette sits */
   .bay{position:absolute;left:17.84%;top:23.23%;width:52.19%;height:45.45%;overflow:hidden;
     border-radius:1.4cqw;z-index:2}
-  .tape-mount{position:absolute;left:50%;top:50%;width:86%;transform:translate(-50%,-50%);
+  .tape-mount{position:absolute;left:50%;top:50%;width:94%;transform:translate(-50%,-50%);
     aspect-ratio:1240/800;-webkit-user-select:none;user-select:none;display:none}
   .tape-mount img{display:block;width:100%;height:100%;object-fit:contain}
   .bay-tint{position:absolute;inset:0;background:var(--tape,#ff2f92);mix-blend-mode:multiply;
     -webkit-mask-image:url(label_mask.webp);mask-image:url(label_mask.webp);
-    -webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.88;display:none}
+    -webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:.82;display:none}
   .bay-label{position:absolute;left:9%;right:9%;top:10.5%;display:flex;flex-direction:column;gap:.4cqw;
     color:var(--ink,#1a0d12);display:none;pointer-events:none}
-  .bay-label b{font-family:var(--type);font-weight:400;font-size:1.85cqw;letter-spacing:.04em;line-height:1.05;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-.6deg)}
+  .bay-label b{font-family:var(--type);font-weight:400;font-size:1.62cqw;letter-spacing:.03em;line-height:1.05;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:rotate(-.6deg);
+    text-shadow:0 .06cqw .1cqw rgba(0,0,0,.25)}
   .bay-label i{font-style:normal;font-family:var(--mono);font-size:1.15cqw;letter-spacing:.12em;opacity:.72}
   .spool{position:absolute;top:43.75%;width:14.1%;aspect-ratio:1;border-radius:50%;
     transform:translate(-50%,-50%);display:none;pointer-events:none;
@@ -216,8 +217,9 @@
     mix-blend-mode:multiply}
   .bay-glass{position:absolute;inset:0;pointer-events:none;border-radius:1.4cqw;
     background:
-      linear-gradient(112deg,rgba(255,255,255,.13) 0 9%,rgba(255,255,255,.02) 16%,transparent 34%),
-      linear-gradient(250deg,rgba(255,255,255,.07) 0 6%,transparent 18%);
+      linear-gradient(112deg,rgba(255,255,255,.17) 0 10%,rgba(255,255,255,.03) 17%,transparent 36%),
+      linear-gradient(250deg,rgba(255,255,255,.09) 0 6%,transparent 20%),
+      linear-gradient(180deg,rgba(255,255,255,.05),transparent 22%);
     box-shadow:inset 0 0 1.2cqw rgba(0,0,0,.55)}
   .bay-empty{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;
     font-family:var(--mono);font-size:1.35cqw;letter-spacing:.34em;color:rgba(212,212,216,.28);
@@ -262,11 +264,11 @@
   /* ---------- readout under the machine ---------- */
   .hud{margin-top:clamp(3px,.5vh,7px);padding:0 .3cqw}
   .hud-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-    font-family:var(--mono);font-size:clamp(7.2px,.74vw,9px);letter-spacing:.2em;color:#8a8398}
+    font-family:var(--mono);font-size:clamp(7.2px,.74vw,9px);letter-spacing:.2em;color:#a79fbd}
   .hud-track{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8d2e4}
-  .hud-st{color:#c2183c;letter-spacing:.24em}
+  .hud-st{color:#d94a68;letter-spacing:.24em}
   .hud-st.on{color:#c6ff3d}
-  .hud-time{font-variant-numeric:tabular-nums;color:#a49dba}
+  .hud-time{font-variant-numeric:tabular-nums;color:#c6bfd8}
   .p-bar{position:relative;height:2px;margin-top:clamp(4px,.6vh,7px);background:rgba(212,212,216,.14);
     cursor:pointer;touch-action:none}
   .p-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--tape,#8a8398),#fff);
